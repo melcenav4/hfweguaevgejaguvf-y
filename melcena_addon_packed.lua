@@ -21,6 +21,7 @@ local melcena_unlocked=false
 local savedKey=melcena_read_saved_key()
 if savedKey and melcena_key_valid(savedKey)then melcena_unlocked=true end
 if not melcena_unlocked then
+print("[melcenascriptz] key required - enter your key in the popup")
 local Players=game:GetService("Players")
 local LocalPlayer=Players.LocalPlayer
 local playerGui=LocalPlayer:WaitForChild("PlayerGui")
@@ -107,7 +108,7 @@ getKey.Position=UDim2.fromScale(0.5,0.80)
 getKey.Size=UDim2.fromOffset(260,32)
 getKey.BackgroundTransparency=1
 getKey.Font=Enum.Font.GothamMedium
-getKey.Text="Don't have a key? Get one"
+getKey.Text="Copy Key Link - Don't have a key? Get one"
 getKey.TextColor3=Color3.fromRGB(240,122,31)
 getKey.TextSize=14
 getKey.Parent=card
@@ -125,7 +126,7 @@ submit.MouseButton1Click:Connect(tryUnlock)
 box.FocusLost:Connect(function(enter)if enter then tryUnlock()end end)
 getKey.MouseButton1Click:Connect(function()
 pcall(function()setclipboard(MELCENA_GET_KEY_URL)end)
-getKey.Text="Link copied - "..MELCENA_GET_KEY_URL
+getKey.Text="Copied: "..MELCENA_GET_KEY_URL
 end)
 repeat task.wait(0.1)until melcena_unlocked
 end
