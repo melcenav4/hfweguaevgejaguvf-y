@@ -14907,4 +14907,90 @@ end
 end,Tooltip='Plays the Floss emote.'}
 K.Floss=floss
 end)
+pcall(function()
+local Players=game:GetService("Players")
+local LocalPlayer=Players.LocalPlayer
+local VirtualInputManager=game:GetService("VirtualInputManager")
+local LOW_HEALTH,HIGH_HEALTH=20,40
+local retreating=false
+local autoWasOn=false
+local function getModule(name)return ax.Modules[name]end
+local function setModule(name,on)
+local mod=getModule(name)
+if not mod then return false end
+pcall(function()
+if on and not mod.Enabled then
+if mod.Toggle then mod:Toggle()end
+elseif not on and mod.Enabled then
+if mod.Toggle then mod:Toggle()end
+end
+end)
+return true
+end
+local function holdSpace(duration)
+pcall(function()VirtualInputManager:SendKeyEvent(true,Enum.KeyCode.Space,false,game)end)
+task.wait(duration or 1)
+pcall(function()VirtualInputManager:SendKeyEvent(false,Enum.KeyCode.Space,false,game)end)
+end
+local function nearestEnemyDirection()
+local char=LocalPlayer.Character
+local root=char and char:FindFirstChild("HumanoidRootPart")
+if not root then return nil end
+local myTeam=LocalPlayer:GetAttribute("Team")
+local closest,dist=nil,math.huge
+for _,plr in ipairs(Players:GetPlayers())do
+if plr~=LocalPlayer and plr.Character then
+local otherRoot=plr.Character:FindFirstChild("HumanoidRootPart")
+local theirTeam=plr:GetAttribute("Team")
+if otherRoot and(myTeam==nil or theirTeam~=myTeam)then
+local d=(otherRoot.Position-root.Position).Magnitude
+if d<dist then closest,dist=otherRoot,d end
+end
+end
+end
+if closest then
+local away=root.Position-closest.Position
+away=Vector3.new(away.X,0,away.Z)
+if away.Magnitude>0 then return away.Unit end
+end
+return nil
+end
+local function startRetreat()
+if retreating then return end
+retreating=true
+local auto=getModule("AutoWin")
+autoWasOn=auto and auto.Enabled or false
+if autoWasOn then setModule("AutoWin",false)end
+setModule("Speed",true)
+setModule("Fly",true)
+task.spawn(function()
+holdSpace(1.2)
+while retreating do
+local char=LocalPlayer.Character
+local hum=char and char:FindFirstChildOfClass("Humanoid")
+if not hum or hum.Health<=0 then break end
+if hum.Health>=HIGH_HEALTH then break end
+local dir=nearestEnemyDirection()
+if dir then hum:Move(dir,false)end
+if hum.Health<LOW_HEALTH then holdSpace(0.6)end
+task.wait(0.15)
+end
+setModule("Fly",false)
+setModule("Speed",false)
+retreating=false
+if autoWasOn then setModule("AutoWin",true)end
+end)
+end
+local function watchCharacter(char)
+local hum=char:WaitForChild("Humanoid",10)
+if not hum then return end
+hum.HealthChanged:Connect(function(health)
+if health<=LOW_HEALTH and health>0 then startRetreat()end
+end)
+if hum.Health<=LOW_HEALTH and hum.Health>0 then startRetreat()end
+end
+if LocalPlayer.Character then watchCharacter(LocalPlayer.Character)end
+LocalPlayer.CharacterAdded:Connect(watchCharacter)
+K.AutoWinRetreat={Start=startRetreat,IsRetreating=function()return retreating end}
+end)
 return ax end
