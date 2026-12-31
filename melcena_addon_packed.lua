@@ -9725,8 +9725,8 @@ lastHop=now
 root.CFrame=CFrame.new(pos)*(root.CFrame-root.CFrame.Position)
 end))
 end,Tooltip='Teleports you forward in small hops over and over until you turn it off'}
-DistS=TPSpeed:CreateSlider{Name='Hop distance',Min=1,Max=30,Default=10,Suffix=function(v)return v<=1 and'stud'or'studs'end}
-IntervalS=TPSpeed:CreateSlider{Name='Interval',Min=0.1,Max=2,Default=1,Decimal=100,Suffix='seconds'}
+DistS=TPSpeed:CreateSlider{Name='Hop distance',Min=1,Max=30,Default=5,Suffix=function(v)return v<=1 and'stud'or'studs'end}
+IntervalS=TPSpeed:CreateSlider{Name='Interval',Min=0.05,Max=2,Default=0.12,Decimal=100,Suffix='seconds'}
 return TPSpeed
 end)if cs then K.TPSpeed=ct else warn([[[MelcenaV4] TPSpeed failed to load: ]]..tostring(ct))end end do local cs,ct=B(function()
 local Cat=ax.Cat
@@ -15244,31 +15244,40 @@ end)
 end,Tooltip='Removes the wait between bow shots by spamming tool activation.'}
 K.FastBow=fastBow
 local voidPart
+local voidY
 local voidBypass
 voidBypass=ax.Cat.Categories.Blatant:CreateModule{Name='Void Bypass',Function=function(on)
 if on then
+local char=LocalPlayer.Character
+local root=char and char:FindFirstChild("HumanoidRootPart")
 if not voidPart then
 voidPart=Instance.new("Part")
 voidPart.Name="melcena_void_platform"
-voidPart.Size=Vector3.new(12,1,12)
+voidPart.Size=Vector3.new(80,2,80)
 voidPart.Transparency=1
 voidPart.Anchored=true
 voidPart.CanCollide=true
 voidPart.Parent=workspace
 end
+voidY=math.min((root and root.Position.Y or 10)-4,-2)
+voidPart.CFrame=CFrame.new(root and root.Position.X or 0,voidY,root and root.Position.Z or 0)
 voidPart.CanCollide=true
 elseif voidPart then
 voidPart:Destroy()
 voidPart=nil
+voidY=nil
 end
-end,Tooltip='Puts an invisible floor under you in the void.'}
+end,Tooltip='Creates a fixed invisible floor so you can stand in the void forever.'}
 K.VoidBypass=voidBypass
 RunService.Heartbeat:Connect(function()
 if voidPart and voidBypass.Enabled then
 local char=LocalPlayer.Character
 local root=char and char:FindFirstChild("HumanoidRootPart")
 if root then
-voidPart.CFrame=CFrame.new(root.Position.X,math.min(root.Position.Y-4,-2),root.Position.Z)
+voidPart.CFrame=CFrame.new(root.Position.X,voidY or -2,root.Position.Z)
+if root.Position.Y<voidY+1 then
+root.CFrame=CFrame.new(root.Position.X,voidY+4,root.Position.Z)
+end
 end
 end
 end)
