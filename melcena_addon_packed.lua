@@ -14876,4 +14876,35 @@ PickUpRange,['Utility/RegionLock']=K.RegionLock,['Utility/Scaffold']=K.Scaffold,
 'World/PhasePlace']=K.PhasePlace,['World/PromptExtender']=K.PromptExtender}return b7 end)()I.CatModules['games/bedwars/main/init.luau']=K.Data2 I.BundleStart,I.BundleFrame=nil,nil local bV=K.Now if
 not v:IsLoaded()then v.Loaded:Wait()if I.CatLoading~=bV then error('[MelcenaV4] another copy is still loading, this copy stopped',0)end bV=e.clock()I.CatLoading=bV end local bW=false local bX local bY=v
 .GameId for b0,b1 in{[2619619496]=function()local b0=K.Data2 end}do if bY==b0 then local b2,b3=B(b1)if not b2 then bW=true bX=b3 end break end end if I.CatLoading==bV then I.CatLoading=nil end if bW
-then B(function()I.Cat.Cat:CreateNotification('Cat',`Modules failed to load, send this to support: {bX}`,30,'warning')end)error(bX,0)end return ax end
+then B(function()I.Cat.Cat:CreateNotification('Cat',`Modules failed to load, send this to support: {bX}`,30,'warning')end)error(bX,0)end pcall(function()
+local removed={'HitregAdjuster','CannonSpeed','SkinChanger','ChestESP','ESPFarmer','CropESP','ItemESP','GeneratorESP','Chams','BedPlates','AutoBank','AutoChestSplit','AntiSuffocate'}
+for _,name in ipairs(removed)do
+local mod=ax.Modules[name]
+if mod then
+pcall(function()if mod.Enabled and mod.Toggle then mod:Toggle()end end)
+pcall(function()mod.Visible=false end)
+pcall(function()mod:Remove()end)
+end
+end
+end)
+pcall(function()
+local flossTrack
+local floss=ax.Categories.Utility:CreateModule{Name='Floss',Function=function(on)
+local player=K.Services.Players.LocalPlayer
+local char=player and player.Character
+local hum=char and char:FindFirstChildOfClass('Humanoid')
+if not hum then return end
+if on then
+local anim=Instance.new('Animation')
+anim.AnimationId='rbxassetid://1824359982'
+flossTrack=hum:LoadAnimation(anim)
+flossTrack.Looped=true
+flossTrack:Play()
+elseif flossTrack then
+flossTrack:Stop()
+flossTrack=nil
+end
+end,Tooltip='Plays the Floss emote.'}
+K.Floss=floss
+end)
+return ax end
