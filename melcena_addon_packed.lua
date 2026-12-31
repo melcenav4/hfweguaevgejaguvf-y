@@ -8004,17 +8004,68 @@ BalloonController:inflateBalloon()end end local function BindMobileJump()local c
 function()cz=cD.ImageRectOffset.X==146 and 1 or 0 end))end cj=ce.Categories.Blatant:CreateModule{Name='Fly',Function=function(cD)if cD then cz,cA=0,0 local cE=b7.Controllers.BalloonController if not
 cu and cE and y(cE.deflateBalloon)=='function'then local cF=cE.deflateBalloon local cG=true cv=cF cw=function(...)if not cG or not cj.Enabled then return cF(...)end return nil end cE.deflateBalloon=cw
 cj:Clean(function()cG=false end)end local cF,cG,cH=F(),true local cI=''local cJ=-1 Inflate()if cg.Character then cj:Clean(cg.Character.AttributeChanged:Connect(function(cK)if cK=='InflatedBalloons'
-then Inflate()end end))end cj:Clean(cg.CharacterAdded:Connect(function()if cj.Enabled then cj:Toggle()cj:Toggle()end end))cj:Clean(ch.PreSimulation:Connect(function(cK)local cL=cg.Character local cM=
-cL or aT.Character local cN=aT.Alive and((cM and cM.PrimaryPart)or aT.RootPart)or nil if not cN or not cM or b7.Storage.Desyncing or not cq(cN)then return end local cO=F()local cP=(cM:GetAttribute
-'InflatedBalloons'or 0)>0 or b7.Storage.MatchState==2 if cp.Enabled and co.Enabled and not cP then local cQ=a.max(cs-(cO-b7.Storage.AirTime),0)local cR=a.round(cQ*10)if cR~=cJ then cJ=cR cI=c.format(
-'%.1fs',cQ)end ce:UpdateBar('Fly','Fly',cQ*ct,cI)end local cQ=-0.02+(cP and 6 or 0)*(cO%0.4<0.2 and-1 or 1)+(cz+cA)*cl.Value local cR=b7.Controllers.SprintController local cS=cR and cR:
-getMovementStatusModifier()local cT=cS and cS:getModifiers()local cU,cV,c_=0,true,0 if cT then for c0 in cT do local c1=c0.constantSpeedMultiplier or 0 if c1>a.max(cU,1)then cV=false cU=c1-0.06*a.
-round(c1)end c_+=a.max((c0.moveSpeedMultiplier or 0)-1,0)end end cU+=c_ if cU>0 and cV then cU+=0.16+0.02*a.round(cU)end local c0=aT.Humanoid local c1=c0.MoveDirection local c2=20*(cU+1)local c3=a.
-max(ck.Value-c2,0)local c4=c3>0 and(c1*(c3*cK))or k.zero local c5=w.CurrentCamera if cx~=cM or cy~=c5 then cx=cM cy=c5 b.clear(cC)cC[1]=cM if c5 then cC[2]=c5 end cB.FilterDescendantsInstances=cC end
-cB.CollisionGroup=cN.CollisionGroup local c6=cN.CFrame local c7=c6.Position if cm.Enabled and c4~=k.zero then local c8=w:Raycast(c7,c4,cB)if c8 then c4=c8.Position+c8.Normal-c7 end end if not cP then
-if cG and not cH and cO-b7.Storage.AirTime>cs then local c8=w:Raycast(c7,cr,cB)if c8 and co.Enabled then local c9=c0.HipHeight+cN.Size.Y*0.5+(c0.RigType==q.HumanoidRigType.R6 and 2 or 0)cG,cH,cF=false
-,c7.Y,cO+0.11 cN.CFrame=l.lookAlong(k.new(c7.X,c8.Position.Y+c9,c7.Z),c6.LookVector)end elseif not cG and cH then if cF<cO then cN.CFrame=l.lookAlong(k.new(c7.X,cH,c7.Z),c6.LookVector)cG,cH=true,nil
-else cQ=0 end end end if c4~=k.zero then cN.CFrame+=c4 end cN.AssemblyLinearVelocity=k.new(c1.X*c2,cQ,c1.Z*c2)end))cj:Clean(ci.InputBegan:Connect(function(cK)if ci:GetFocusedTextBox()then return end
+then Inflate()end end))end cj:Clean(cg.CharacterAdded:Connect(function()if cj.Enabled then cj:Toggle()cj:Toggle()end end))cj:Clean(ch.PreSimulation:Connect(function(cK)
+local cL=cg.Character
+local cM=cL or aT.Character
+local cN=aT.Alive and((cM and cM.PrimaryPart)or aT.RootPart)or nil
+if not cN or not cM or b7.Storage.Desyncing or not cq(cN)then return end
+local cO=tick()
+local cP=(cM:GetAttribute'InflatedBalloons'or 0)>0 or b7.Storage.MatchState==2
+if cp.Enabled and co.Enabled and not cP then
+local cQ=a.max(cs-(cO-b7.Storage.AirTime),0)
+local cR=a.round(cQ*10)
+if cR~=cJ then cJ=cR cI=c.format('%.1fs',cQ)end
+ce:UpdateBar('Fly','Fly',cQ*ct,cI)
+end
+local gravityStep=w.Gravity*a.min(cK,0.1)/2
+local up=cz
+if up>0 and not cP then
+local ground=w:Raycast(cN.Position,cr,cB)
+local rootY=cN.Position.Y
+if ground and rootY-ground.Position.Y>1000 then up=0
+elseif rootY>10000 then up=0 end
+end
+local cQ=gravityStep+(cP and 6 or 0)*(cO%0.4<0.2 and-1 or 1)+(up+cA)*cl.Value
+local c1=cM.Humanoid.MoveDirection
+local cR=b7.Controllers.SprintController
+local cS=cR and cR:getMovementStatusModifier()
+local cT=cS and cS:getModifiers()
+local cU,cV,c_=0,true,0
+if cT then for c0 in cT do local c1c=c0.constantSpeedMultiplier or 0 if c1c>a.max(cU,1)then cV=false cU=c1c-0.06*a.round(c1c)end c_+=a.max((c0.moveSpeedMultiplier or 0)-1,0)end end
+cU+=c_
+if cU>0 and cV then cU+=0.16+0.02*a.round(cU)end
+local c2=20*(cU+1)
+local c3=a.max(ck.Value-c2,0)
+local c4=c3>0 and(c1*(c3*cK))or k.zero
+local c5=w.CurrentCamera
+if cx~=cM or cy~=c5 then cx=cM cy=c5 b.clear(cC)cC[1]=cM if c5 then cC[2]=c5 end cB.FilterDescendantsInstances=cC end
+cB.CollisionGroup=cN.CollisionGroup
+local c6=cN.CFrame
+local c7=c6.Position
+if cm.Enabled and c4~=k.zero then
+local c8=w:Raycast(c7,c4,cB)
+if c8 then c4=c8.Position+c8.Normal-c7 end
+end
+if not cP then
+if cG and not cH and cO-b7.Storage.AirTime>cs then
+local c8=w:Raycast(c7,cr,cB)
+if c8 and co.Enabled then
+local c9=cM.Humanoid.HipHeight+cN.Size.Y*0.5+(cM.Humanoid.RigType==q.HumanoidRigType.R6 and 2 or 0)
+cG,cH,cF=false,c7.Y,cO+0.11
+cN.CFrame=l.lookAlong(k.new(c7.X,c8.Position.Y+c9,c7.Z),c6.LookVector)
+end
+elseif not cG and cH then
+if cF<cO then
+cN.CFrame=l.lookAlong(k.new(c7.X,cH,c7.Z),c6.LookVector)
+cG,cH=true,nil
+else
+cQ=0
+end
+end
+end
+if c4~=k.zero then cN.CFrame+=c4 end
+cN.AssemblyLinearVelocity=k.new(c1.X*c2,cQ,c1.Z*c2)
+end))cj:Clean(ci.InputBegan:Connect(function(cK)if ci:GetFocusedTextBox()then return end
 if cK.KeyCode==q.KeyCode.Space or cK.KeyCode==q.KeyCode.ButtonA then cz=1 elseif cK.KeyCode==q.KeyCode.LeftShift or cK.KeyCode==q.KeyCode.ButtonL2 then cA=-1 end end))cj:Clean(ci.InputEnded:Connect(
 function(cK)if cK.KeyCode==q.KeyCode.Space or cK.KeyCode==q.KeyCode.ButtonA then cz=0 elseif cK.KeyCode==q.KeyCode.LeftShift or cK.KeyCode==q.KeyCode.ButtonL2 then cA=0 end end))if ci.TouchEnabled
 then B(BindMobileJump)end else local cE=b7.Controllers.BalloonController if cw and cE and cE.deflateBalloon==cw then cE.deflateBalloon=cv end cv,cw=nil,nil local cF=cg.Character or aT.Character local
