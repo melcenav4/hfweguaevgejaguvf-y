@@ -1,3 +1,844 @@
+elcena v4 loader --[[
+╔══════════════════════════════════════════════════════════════════╗
+║                                                                  ║
+║   ███╗   ███╗███████╗██╗      ██████╗███████╗███╗   ██╗ █████╗  ║
+║   ████╗ ████║██╔════╝██║     ██╔════╝██╔════╝████╗  ██║██╔══██╗ ║
+║   ██╔████╔██║█████╗  ██║     ██║     █████╗  ██╔██╗ ██║███████║ ║
+║   ██║╚██╔╝██║██╔══╝  ██║     ██║     ██╔══╝  ██║╚██╗██║██╔══██║ ║
+║   ██║ ╚═╝ ██║███████╗███████╗╚██████╗███████╗██║ ╚████║██║  ██║ ║
+║   ╚═╝     ╚═╝╚══════╝╚══════╝ ╚═════╝╚══════╝╚═╝  ╚═══╝╚═╝  ╚═╝ ║
+║                                                                  ║
+║                 🚀 MELCENAV4 LOADER 🚀                           ║
+║                    BEDWARS EDITION                               ║
+║                                                                  ║
+╠══════════════════════════════════════════════════════════════════╣
+║                                                                  ║
+║  👑 PROJECT INFORMATION                                          ║
+║  ──────────────────────────────────────────────────────────────  ║
+║  Developer       : MELCENAV4                                     ║
+║  Project         : BEDWARS                                       ║
+║  Framework       : MELCENAV4 CUSTOM                              ║
+║  Release         : VERSION 1.0                                   ║
+║  Status          : UNDER DEVELOPMENT                             ║
+║                                                                  ║
+╠══════════════════════════════════════════════════════════════════╣
+║                                                                  ║
+║  ⚡ PROJECT HIGHLIGHTS                                           ║
+║                                                                  ║
+║  💎 Custom-designed framework                                   ║
+║  🎨 Modern interface styling                                    ║
+║  🔥 Regular updates and improvements                            ║
+║  🛠️ Modular code organisation                                   ║
+║  📦 Centralised project structure                               ║
+║  🚀 Performance-focused development                             ║
+║  🌟 Custom branding and presentation                            ║
+║  🔧 Component-based architecture                                ║
+║  💜 Designed around the MELCENAV4 identity                      ║
+║                                                                  ║
+╠══════════════════════════════════════════════════════════════════╣
+║                                                                  ║
+║  🛡️ DEVELOPMENT PRINCIPLES                                      ║
+║                                                                  ║
+║  • Clean and organised code                                     ║
+║  • Consistent project structure                                 ║
+║  • Maintainable components                                     ║
+║  • Clear version identification                                 ║
+║  • Continuous development                                       ║
+║  • Improved user experience                                     ║
+║                                                                  ║
+╠══════════════════════════════════════════════════════════════════╣
+║                                                                  ║
+║  📢 IMPORTANT                                                   ║
+║                                                                  ║
+║  Thank you for checking out the MELCENAV4 project!              ║
+║  Development and improvements are ongoing.                      ║
+║                                                                  ║
+║  👑 MELCENAV4 - BUILT DIFFERENT                                  ║
+║  ⚡ POWERED BY CREATIVITY                                        ║
+║  💜 MADE WITH DEDICATION                                         ║
+║  🚀 ALWAYS EVOLVING                                              ║
+║                                                                  ║
+╚══════════════════════════════════════════════════════════════════╝--[[
+╔══════════════════════════════════════════════════════╗
+║                                                      ║
+║          🚀 MELCENAV4 LOADER 🚀                      ║
+║                                                      ║
+║          ⚡ POWERED BY MELCENAV4                     ║
+║          💎 PREMIUM SCRIPT EXPERIENCE                ║
+║          🔥 CUSTOM BEDWARS FEATURES                  ║
+║          🎨 CLEAN & MODERN INTERFACE                 ║
+║          🛠️ REGULAR DEVELOPMENT                      ║
+║          📦 CENTRALIZED SCRIPT LOADING               ║
+║                                                      ║
+║  ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━  ║
+║                                                      ║
+║          👑 WELCOME TO MELCENAV4                     ║
+║          ⚡ BUILT FOR PERFORMANCE                    ║
+║          💜 BUILT WITH STYLE                         ║
+║          🚀 BUILT TO STAND OUT                       ║
+║                                                      ║
+╚══════════════════════════════════════════════════════╝
+]]--[[
+MELCENAV4 VOIDWARE FRAMEWORK ENGINE
+QUANTUM NEBULA PHANTOM MATRIX
+VECTOR HYPERION CYBERNOVA
+ASTRAL INFINITY OVERDRIVE
+NEXUS PROTOCOL CORE SYSTEM
+ULTRAVIOLET SPECTRUM MODULE
+CRYSTAL DYNAMICS
+SHADOW INTERFACE
+OMEGA REGISTRY
+NOVA CONTROLLER
+HYPERDRIVE ENGINE
+VOID MATRIX
+PIXEL GENERATOR
+NEURAL NETWORK
+COSMIC FRAMEWORK
+GALAXY STRUCTURE
+INFINITY DATABASE
+RANDOMIZER SYSTEM
+DELTA CONFIGURATION
+SIGMA PROTOCOL
+ALPHA GENERATOR
+BETA CONTROLLER
+GAMMA ENGINE
+OMEGA FRAMEWORK
+CYBERNETIC CORE
+DIGITAL PHANTOM
+ASTRAL CONTROLLER
+QUANTUM REGISTRY
+MEGA STRUCTURE
+ULTRA PROCESSOR
+HYPER SYSTEM
+NEBULA CONFIG
+VOIDWARE NETWORK
+MELCENA CORE
+MELCENA ENGINE
+MELCENA PROTOCOL
+MELCENA REGISTRY
+MELCENA FRAMEWORK
+MELCENA SYSTEM
+MELCENA DEVELOPMENTelcena v4 loader --[[
+╔══════════════════════════════════════════════════════════════════╗
+║                                                                  ║
+║   ███╗   ███╗███████╗██╗      ██████╗███████╗███╗   ██╗ █████╗  ║
+║   ████╗ ████║██╔════╝██║     ██╔════╝██╔════╝████╗  ██║██╔══██╗ ║
+║   ██╔████╔██║█████╗  ██║     ██║     █████╗  ██╔██╗ ██║███████║ ║
+║   ██║╚██╔╝██║██╔══╝  ██║     ██║     ██╔══╝  ██║╚██╗██║██╔══██║ ║
+║   ██║ ╚═╝ ██║███████╗███████╗╚██████╗███████╗██║ ╚████║██║  ██║ ║
+║   ╚═╝     ╚═╝╚══════╝╚══════╝ ╚═════╝╚══════╝╚═╝  ╚═══╝╚═╝  ╚═╝ ║
+║                                                                  ║
+║                 🚀 MELCENAV4 LOADER 🚀                           ║
+║                    BEDWARS EDITION                               ║
+║                                                                  ║
+╠══════════════════════════════════════════════════════════════════╣
+║                                                                  ║
+║  👑 PROJECT INFORMATION                                          ║
+║  ──────────────────────────────────────────────────────────────  ║
+║  Developer       : MELCENAV4                                     ║
+║  Project         : BEDWARS                                       ║
+║  Framework       : MELCENAV4 CUSTOM                              ║
+║  Release         : VERSION 1.0                                   ║
+║  Status          : UNDER DEVELOPMENT                             ║
+║                                                                  ║
+╠══════════════════════════════════════════════════════════════════╣
+║                                                                  ║
+║  ⚡ PROJECT HIGHLIGHTS                                           ║
+║                                                                  ║
+║  💎 Custom-designed framework                                   ║
+║  🎨 Modern interface styling                                    ║
+║  🔥 Regular updates and improvements                            ║
+║  🛠️ Modular code organisation                                   ║
+║  📦 Centralised project structure                               ║
+║  🚀 Performance-focused development                             ║
+║  🌟 Custom branding and presentation                            ║
+║  🔧 Component-based architecture                                ║
+║  💜 Designed around the MELCENAV4 identity                      ║
+║                                                                  ║
+╠══════════════════════════════════════════════════════════════════╣
+║                                                                  ║
+║  🛡️ DEVELOPMENT PRINCIPLES                                      ║
+║                                                                  ║
+║  • Clean and organised code                                     ║
+║  • Consistent project structure                                 ║
+║  • Maintainable components                                     ║
+║  • Clear version identification                                 ║
+║  • Continuous development                                       ║
+║  • Improved user experience                                     ║
+║                                                                  ║
+╠══════════════════════════════════════════════════════════════════╣
+║                                                                  ║
+║  📢 IMPORTANT                                                   ║
+║                                                                  ║
+║  Thank you for checking out the MELCENAV4 project!              ║
+║  Development and improvements are ongoing.                      ║
+║                                                                  ║
+║  👑 MELCENAV4 - BUILT DIFFERENT                                  ║
+║  ⚡ POWERED BY CREATIVITY                                        ║
+║  💜 MADE WITH DEDICATION                                         ║
+║  🚀 ALWAYS EVOLVING                                              ║
+║                                                                  ║
+╚══════════════════════════════════════════════════════════════════╝--[[
+╔══════════════════════════════════════════════════════╗
+║                                                      ║
+║          🚀 MELCENAV4 LOADER 🚀                      ║
+║                                                      ║
+║          ⚡ POWERED BY MELCENAV4                     ║
+║          💎 PREMIUM SCRIPT EXPERIENCE                ║
+║          🔥 CUSTOM BEDWARS FEATURES                  ║
+║          🎨 CLEAN & MODERN INTERFACE                 ║
+║          🛠️ REGULAR DEVELOPMENT                      ║
+║          📦 CENTRALIZED SCRIPT LOADING               ║
+║                                                      ║
+║  ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━  ║
+║                                                      ║
+║          👑 WELCOME TO MELCENAV4                     ║
+║          ⚡ BUILT FOR PERFORMANCE                    ║
+║          💜 BUILT WITH STYLE                         ║
+║          🚀 BUILT TO STAND OUT                       ║
+║                                                      ║
+╚══════════════════════════════════════════════════════╝
+]]--[[
+MELCENAV4 VOIDWARE FRAMEWORK ENGINE
+QUANTUM NEBULA PHANTOM MATRIX
+VECTOR HYPERION CYBERNOVA
+ASTRAL INFINITY OVERDRIVE
+NEXUS PROTOCOL CORE SYSTEM
+ULTRAVIOLET SPECTRUM MODULE
+CRYSTAL DYNAMICS
+SHADOW INTERFACE
+OMEGA REGISTRY
+NOVA CONTROLLER
+HYPERDRIVE ENGINE
+VOID MATRIX
+PIXEL GENERATOR
+NEURAL NETWORK
+COSMIC FRAMEWORK
+GALAXY STRUCTURE
+INFINITY DATABASE
+RANDOMIZER SYSTEM
+DELTA CONFIGURATION
+SIGMA PROTOCOL
+ALPHA GENERATOR
+BETA CONTROLLER
+GAMMA ENGINE
+OMEGA FRAMEWORK
+CYBERNETIC CORE
+DIGITAL PHANTOM
+ASTRAL CONTROLLER
+QUANTUM REGISTRY
+MEGA STRUCTURE
+ULTRA PROCESSOR
+HYPER SYSTEM
+NEBULA CONFIG
+VOIDWARE NETWORK
+MELCENA CORE
+MELCENA ENGINE
+MELCENA PROTOCOL
+MELCENA REGISTRY
+MELCENA FRAMEWORK
+MELCENA SYSTEM
+MELCENA DEVELOPMENTelcena v4 loader --[[
+╔══════════════════════════════════════════════════════════════════╗
+║                                                                  ║
+║   ███╗   ███╗███████╗██╗      ██████╗███████╗███╗   ██╗ █████╗  ║
+║   ████╗ ████║██╔════╝██║     ██╔════╝██╔════╝████╗  ██║██╔══██╗ ║
+║   ██╔████╔██║█████╗  ██║     ██║     █████╗  ██╔██╗ ██║███████║ ║
+║   ██║╚██╔╝██║██╔══╝  ██║     ██║     ██╔══╝  ██║╚██╗██║██╔══██║ ║
+║   ██║ ╚═╝ ██║███████╗███████╗╚██████╗███████╗██║ ╚████║██║  ██║ ║
+║   ╚═╝     ╚═╝╚══════╝╚══════╝ ╚═════╝╚══════╝╚═╝  ╚═══╝╚═╝  ╚═╝ ║
+║                                                                  ║
+║                 🚀 MELCENAV4 LOADER 🚀                           ║
+║                    BEDWARS EDITION                               ║
+║                                                                  ║
+╠══════════════════════════════════════════════════════════════════╣
+║                                                                  ║
+║  👑 PROJECT INFORMATION                                          ║
+║  ──────────────────────────────────────────────────────────────  ║
+║  Developer       : MELCENAV4                                     ║
+║  Project         : BEDWARS                                       ║
+║  Framework       : MELCENAV4 CUSTOM                              ║
+║  Release         : VERSION 1.0                                   ║
+║  Status          : UNDER DEVELOPMENT                             ║
+║                                                                  ║
+╠══════════════════════════════════════════════════════════════════╣
+║                                                                  ║
+║  ⚡ PROJECT HIGHLIGHTS                                           ║
+║                                                                  ║
+║  💎 Custom-designed framework                                   ║
+║  🎨 Modern interface styling                                    ║
+║  🔥 Regular updates and improvements                            ║
+║  🛠️ Modular code organisation                                   ║
+║  📦 Centralised project structure                               ║
+║  🚀 Performance-focused development                             ║
+║  🌟 Custom branding and presentation                            ║
+║  🔧 Component-based architecture                                ║
+║  💜 Designed around the MELCENAV4 identity                      ║
+║                                                                  ║
+╠══════════════════════════════════════════════════════════════════╣
+║                                                                  ║
+║  🛡️ DEVELOPMENT PRINCIPLES                                      ║
+║                                                                  ║
+║  • Clean and organised code                                     ║
+║  • Consistent project structure                                 ║
+║  • Maintainable components                                     ║
+║  • Clear version identification                                 ║
+║  • Continuous development                                       ║
+║  • Improved user experience                                     ║
+║                                                                  ║
+╠══════════════════════════════════════════════════════════════════╣
+║                                                                  ║
+║  📢 IMPORTANT                                                   ║
+║                                                                  ║
+║  Thank you for checking out the MELCENAV4 project!              ║
+║  Development and improvements are ongoing.                      ║
+║                                                                  ║
+║  👑 MELCENAV4 - BUILT DIFFERENT                                  ║
+║  ⚡ POWERED BY CREATIVITY                                        ║
+║  💜 MADE WITH DEDICATION                                         ║
+║  🚀 ALWAYS EVOLVING                                              ║
+║                                                                  ║
+╚══════════════════════════════════════════════════════════════════╝--[[
+╔══════════════════════════════════════════════════════╗
+║                                                      ║
+║          🚀 MELCENAV4 LOADER 🚀                      ║
+║                                                      ║
+║          ⚡ POWERED BY MELCENAV4                     ║
+║          💎 PREMIUM SCRIPT EXPERIENCE                ║
+║          🔥 CUSTOM BEDWARS FEATURES                  ║
+║          🎨 CLEAN & MODERN INTERFACE                 ║
+║          🛠️ REGULAR DEVELOPMENT                      ║
+║          📦 CENTRALIZED SCRIPT LOADING               ║
+║                                                      ║
+║  ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━  ║
+║                                                      ║
+║          👑 WELCOME TO MELCENAV4                     ║
+║          ⚡ BUILT FOR PERFORMANCE                    ║
+║          💜 BUILT WITH STYLE                         ║
+║          🚀 BUILT TO STAND OUT                       ║
+║                                                      ║
+╚══════════════════════════════════════════════════════╝
+]]--[[
+MELCENAV4 VOIDWARE FRAMEWORK ENGINE
+QUANTUM NEBULA PHANTOM MATRIX
+VECTOR HYPERION CYBERNOVA
+ASTRAL INFINITY OVERDRIVE
+NEXUS PROTOCOL CORE SYSTEM
+ULTRAVIOLET SPECTRUM MODULE
+CRYSTAL DYNAMICS
+SHADOW INTERFACE
+OMEGA REGISTRY
+NOVA CONTROLLER
+HYPERDRIVE ENGINE
+VOID MATRIX
+PIXEL GENERATOR
+NEURAL NETWORK
+COSMIC FRAMEWORK
+GALAXY STRUCTURE
+INFINITY DATABASE
+RANDOMIZER SYSTEM
+DELTA CONFIGURATION
+SIGMA PROTOCOL
+ALPHA GENERATOR
+BETA CONTROLLER
+GAMMA ENGINE
+OMEGA FRAMEWORK
+CYBERNETIC CORE
+DIGITAL PHANTOM
+ASTRAL CONTROLLER
+QUANTUM REGISTRY
+MEGA STRUCTURE
+ULTRA PROCESSOR
+HYPER SYSTEM
+NEBULA CONFIG
+VOIDWARE NETWORK
+MELCENA CORE
+MELCENA ENGINE
+MELCENA PROTOCOL
+MELCENA REGISTRY
+MELCENA FRAMEWORK
+MELCENA SYSTEM
+MELCENA DEVELOPMENTelcena v4 loader --[[
+╔══════════════════════════════════════════════════════════════════╗
+║                                                                  ║
+║   ███╗   ███╗███████╗██╗      ██████╗███████╗███╗   ██╗ █████╗  ║
+║   ████╗ ████║██╔════╝██║     ██╔════╝██╔════╝████╗  ██║██╔══██╗ ║
+║   ██╔████╔██║█████╗  ██║     ██║     █████╗  ██╔██╗ ██║███████║ ║
+║   ██║╚██╔╝██║██╔══╝  ██║     ██║     ██╔══╝  ██║╚██╗██║██╔══██║ ║
+║   ██║ ╚═╝ ██║███████╗███████╗╚██████╗███████╗██║ ╚████║██║  ██║ ║
+║   ╚═╝     ╚═╝╚══════╝╚══════╝ ╚═════╝╚══════╝╚═╝  ╚═══╝╚═╝  ╚═╝ ║
+║                                                                  ║
+║                 🚀 MELCENAV4 LOADER 🚀                           ║
+║                    BEDWARS EDITION                               ║
+║                                                                  ║
+╠══════════════════════════════════════════════════════════════════╣
+║                                                                  ║
+║  👑 PROJECT INFORMATION                                          ║
+║  ──────────────────────────────────────────────────────────────  ║
+║  Developer       : MELCENAV4                                     ║
+║  Project         : BEDWARS                                       ║
+║  Framework       : MELCENAV4 CUSTOM                              ║
+║  Release         : VERSION 1.0                                   ║
+║  Status          : UNDER DEVELOPMENT                             ║
+║                                                                  ║
+╠══════════════════════════════════════════════════════════════════╣
+║                                                                  ║
+║  ⚡ PROJECT HIGHLIGHTS                                           ║
+║                                                                  ║
+║  💎 Custom-designed framework                                   ║
+║  🎨 Modern interface styling                                    ║
+║  🔥 Regular updates and improvements                            ║
+║  🛠️ Modular code organisation                                   ║
+║  📦 Centralised project structure                               ║
+║  🚀 Performance-focused development                             ║
+║  🌟 Custom branding and presentation                            ║
+║  🔧 Component-based architecture                                ║
+║  💜 Designed around the MELCENAV4 identity                      ║
+║                                                                  ║
+╠══════════════════════════════════════════════════════════════════╣
+║                                                                  ║
+║  🛡️ DEVELOPMENT PRINCIPLES                                      ║
+║                                                                  ║
+║  • Clean and organised code                                     ║
+║  • Consistent project structure                                 ║
+║  • Maintainable components                                     ║
+║  • Clear version identification                                 ║
+║  • Continuous development                                       ║
+║  • Improved user experience                                     ║
+║                                                                  ║
+╠══════════════════════════════════════════════════════════════════╣
+║                                                                  ║
+║  📢 IMPORTANT                                                   ║
+║                                                                  ║
+║  Thank you for checking out the MELCENAV4 project!              ║
+║  Development and improvements are ongoing.                      ║
+║                                                                  ║
+║  👑 MELCENAV4 - BUILT DIFFERENT                                  ║
+║  ⚡ POWERED BY CREATIVITY                                        ║
+║  💜 MADE WITH DEDICATION                                         ║
+║  🚀 ALWAYS EVOLVING                                              ║
+║                                                                  ║
+╚══════════════════════════════════════════════════════════════════╝--[[
+╔══════════════════════════════════════════════════════╗
+║                                                      ║
+║          🚀 MELCENAV4 LOADER 🚀                      ║
+║                                                      ║
+║          ⚡ POWERED BY MELCENAV4                     ║
+║          💎 PREMIUM SCRIPT EXPERIENCE                ║
+║          🔥 CUSTOM BEDWARS FEATURES                  ║
+║          🎨 CLEAN & MODERN INTERFACE                 ║
+║          🛠️ REGULAR DEVELOPMENT                      ║
+║          📦 CENTRALIZED SCRIPT LOADING               ║
+║                                                      ║
+║  ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━  ║
+║                                                      ║
+║          👑 WELCOME TO MELCENAV4                     ║
+║          ⚡ BUILT FOR PERFORMANCE                    ║
+║          💜 BUILT WITH STYLE                         ║
+║          🚀 BUILT TO STAND OUT                       ║
+║                                                      ║
+╚══════════════════════════════════════════════════════╝
+]]--[[
+MELCENAV4 VOIDWARE FRAMEWORK ENGINE
+QUANTUM NEBULA PHANTOM MATRIX
+VECTOR HYPERION CYBERNOVA
+ASTRAL INFINITY OVERDRIVE
+NEXUS PROTOCOL CORE SYSTEM
+ULTRAVIOLET SPECTRUM MODULE
+CRYSTAL DYNAMICS
+SHADOW INTERFACE
+OMEGA REGISTRY
+NOVA CONTROLLER
+HYPERDRIVE ENGINE
+VOID MATRIX
+PIXEL GENERATOR
+NEURAL NETWORK
+COSMIC FRAMEWORK
+GALAXY STRUCTURE
+INFINITY DATABASE
+RANDOMIZER SYSTEM
+DELTA CONFIGURATION
+SIGMA PROTOCOL
+ALPHA GENERATOR
+BETA CONTROLLER
+GAMMA ENGINE
+OMEGA FRAMEWORK
+CYBERNETIC CORE
+DIGITAL PHANTOM
+ASTRAL CONTROLLER
+QUANTUM REGISTRY
+MEGA STRUCTURE
+ULTRA PROCESSOR
+HYPER SYSTEM
+NEBULA CONFIG
+VOIDWARE NETWORK
+MELCENA CORE
+MELCENA ENGINE
+MELCENA PROTOCOL
+MELCENA REGISTRY
+MELCENA FRAMEWORK
+MELCENA SYSTEM
+MELCENA DEVELOPMENTelcena v4 loader --[[
+╔══════════════════════════════════════════════════════════════════╗
+║                                                                  ║
+║   ███╗   ███╗███████╗██╗      ██████╗███████╗███╗   ██╗ █████╗  ║
+║   ████╗ ████║██╔════╝██║     ██╔════╝██╔════╝████╗  ██║██╔══██╗ ║
+║   ██╔████╔██║█████╗  ██║     ██║     █████╗  ██╔██╗ ██║███████║ ║
+║   ██║╚██╔╝██║██╔══╝  ██║     ██║     ██╔══╝  ██║╚██╗██║██╔══██║ ║
+║   ██║ ╚═╝ ██║███████╗███████╗╚██████╗███████╗██║ ╚████║██║  ██║ ║
+║   ╚═╝     ╚═╝╚══════╝╚══════╝ ╚═════╝╚══════╝╚═╝  ╚═══╝╚═╝  ╚═╝ ║
+║                                                                  ║
+║                 🚀 MELCENAV4 LOADER 🚀                           ║
+║                    BEDWARS EDITION                               ║
+║                                                                  ║
+╠══════════════════════════════════════════════════════════════════╣
+║                                                                  ║
+║  👑 PROJECT INFORMATION                                          ║
+║  ──────────────────────────────────────────────────────────────  ║
+║  Developer       : MELCENAV4                                     ║
+║  Project         : BEDWARS                                       ║
+║  Framework       : MELCENAV4 CUSTOM                              ║
+║  Release         : VERSION 1.0                                   ║
+║  Status          : UNDER DEVELOPMENT                             ║
+║                                                                  ║
+╠══════════════════════════════════════════════════════════════════╣
+║                                                                  ║
+║  ⚡ PROJECT HIGHLIGHTS                                           ║
+║                                                                  ║
+║  💎 Custom-designed framework                                   ║
+║  🎨 Modern interface styling                                    ║
+║  🔥 Regular updates and improvements                            ║
+║  🛠️ Modular code organisation                                   ║
+║  📦 Centralised project structure                               ║
+║  🚀 Performance-focused development                             ║
+║  🌟 Custom branding and presentation                            ║
+║  🔧 Component-based architecture                                ║
+║  💜 Designed around the MELCENAV4 identity                      ║
+║                                                                  ║
+╠══════════════════════════════════════════════════════════════════╣
+║                                                                  ║
+║  🛡️ DEVELOPMENT PRINCIPLES                                      ║
+║                                                                  ║
+║  • Clean and organised code                                     ║
+║  • Consistent project structure                                 ║
+║  • Maintainable components                                     ║
+║  • Clear version identification                                 ║
+║  • Continuous development                                       ║
+║  • Improved user experience                                     ║
+║                                                                  ║
+╠══════════════════════════════════════════════════════════════════╣
+║                                                                  ║
+║  📢 IMPORTANT                                                   ║
+║                                                                  ║
+║  Thank you for checking out the MELCENAV4 project!              ║
+║  Development and improvements are ongoing.                      ║
+║                                                                  ║
+║  👑 MELCENAV4 - BUILT DIFFERENT                                  ║
+║  ⚡ POWERED BY CREATIVITY                                        ║
+║  💜 MADE WITH DEDICATION                                         ║
+║  🚀 ALWAYS EVOLVING                                              ║
+║                                                                  ║
+╚══════════════════════════════════════════════════════════════════╝--[[
+╔══════════════════════════════════════════════════════╗
+║                                                      ║
+║          🚀 MELCENAV4 LOADER 🚀                      ║
+║                                                      ║
+║          ⚡ POWERED BY MELCENAV4                     ║
+║          💎 PREMIUM SCRIPT EXPERIENCE                ║
+║          🔥 CUSTOM BEDWARS FEATURES                  ║
+║          🎨 CLEAN & MODERN INTERFACE                 ║
+║          🛠️ REGULAR DEVELOPMENT                      ║
+║          📦 CENTRALIZED SCRIPT LOADING               ║
+║                                                      ║
+║  ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━  ║
+║                                                      ║
+║          👑 WELCOME TO MELCENAV4                     ║
+║          ⚡ BUILT FOR PERFORMANCE                    ║
+║          💜 BUILT WITH STYLE                         ║
+║          🚀 BUILT TO STAND OUT                       ║
+║                                                      ║
+╚══════════════════════════════════════════════════════╝
+]]--[[
+MELCENAV4 VOIDWARE FRAMEWORK ENGINE
+QUANTUM NEBULA PHANTOM MATRIX
+VECTOR HYPERION CYBERNOVA
+ASTRAL INFINITY OVERDRIVE
+NEXUS PROTOCOL CORE SYSTEM
+ULTRAVIOLET SPECTRUM MODULE
+CRYSTAL DYNAMICS
+SHADOW INTERFACE
+OMEGA REGISTRY
+NOVA CONTROLLER
+HYPERDRIVE ENGINE
+VOID MATRIX
+PIXEL GENERATOR
+NEURAL NETWORK
+COSMIC FRAMEWORK
+GALAXY STRUCTURE
+INFINITY DATABASE
+RANDOMIZER SYSTEM
+DELTA CONFIGURATION
+SIGMA PROTOCOL
+ALPHA GENERATOR
+BETA CONTROLLER
+GAMMA ENGINE
+OMEGA FRAMEWORK
+CYBERNETIC CORE
+DIGITAL PHANTOM
+ASTRAL CONTROLLER
+QUANTUM REGISTRY
+MEGA STRUCTURE
+ULTRA PROCESSOR
+HYPER SYSTEM
+NEBULA CONFIG
+VOIDWARE NETWORK
+MELCENA CORE
+MELCENA ENGINE
+MELCENA PROTOCOL
+MELCENA REGISTRY
+MELCENA FRAMEWORK
+MELCENA SYSTEM
+MELCENA DEVELOPMENTelcena v4 loader --[[
+╔══════════════════════════════════════════════════════════════════╗
+║                                                                  ║
+║   ███╗   ███╗███████╗██╗      ██████╗███████╗███╗   ██╗ █████╗  ║
+║   ████╗ ████║██╔════╝██║     ██╔════╝██╔════╝████╗  ██║██╔══██╗ ║
+║   ██╔████╔██║█████╗  ██║     ██║     █████╗  ██╔██╗ ██║███████║ ║
+║   ██║╚██╔╝██║██╔══╝  ██║     ██║     ██╔══╝  ██║╚██╗██║██╔══██║ ║
+║   ██║ ╚═╝ ██║███████╗███████╗╚██████╗███████╗██║ ╚████║██║  ██║ ║
+║   ╚═╝     ╚═╝╚══════╝╚══════╝ ╚═════╝╚══════╝╚═╝  ╚═══╝╚═╝  ╚═╝ ║
+║                                                                  ║
+║                 🚀 MELCENAV4 LOADER 🚀                           ║
+║                    BEDWARS EDITION                               ║
+║                                                                  ║
+╠══════════════════════════════════════════════════════════════════╣
+║                                                                  ║
+║  👑 PROJECT INFORMATION                                          ║
+║  ──────────────────────────────────────────────────────────────  ║
+║  Developer       : MELCENAV4                                     ║
+║  Project         : BEDWARS                                       ║
+║  Framework       : MELCENAV4 CUSTOM                              ║
+║  Release         : VERSION 1.0                                   ║
+║  Status          : UNDER DEVELOPMENT                             ║
+║                                                                  ║
+╠══════════════════════════════════════════════════════════════════╣
+║                                                                  ║
+║  ⚡ PROJECT HIGHLIGHTS                                           ║
+║                                                                  ║
+║  💎 Custom-designed framework                                   ║
+║  🎨 Modern interface styling                                    ║
+║  🔥 Regular updates and improvements                            ║
+║  🛠️ Modular code organisation                                   ║
+║  📦 Centralised project structure                               ║
+║  🚀 Performance-focused development                             ║
+║  🌟 Custom branding and presentation                            ║
+║  🔧 Component-based architecture                                ║
+║  💜 Designed around the MELCENAV4 identity                      ║
+║                                                                  ║
+╠══════════════════════════════════════════════════════════════════╣
+║                                                                  ║
+║  🛡️ DEVELOPMENT PRINCIPLES                                      ║
+║                                                                  ║
+║  • Clean and organised code                                     ║
+║  • Consistent project structure                                 ║
+║  • Maintainable components                                     ║
+║  • Clear version identification                                 ║
+║  • Continuous development                                       ║
+║  • Improved user experience                                     ║
+║                                                                  ║
+╠══════════════════════════════════════════════════════════════════╣
+║                                                                  ║
+║  📢 IMPORTANT                                                   ║
+║                                                                  ║
+║  Thank you for checking out the MELCENAV4 project!              ║
+║  Development and improvements are ongoing.                      ║
+║                                                                  ║
+║  👑 MELCENAV4 - BUILT DIFFERENT                                  ║
+║  ⚡ POWERED BY CREATIVITY                                        ║
+║  💜 MADE WITH DEDICATION                                         ║
+║  🚀 ALWAYS EVOLVING                                              ║
+║                                                                  ║
+╚══════════════════════════════════════════════════════════════════╝--[[
+╔══════════════════════════════════════════════════════╗
+║                                                      ║
+║          🚀 MELCENAV4 LOADER 🚀                      ║
+║                                                      ║
+║          ⚡ POWERED BY MELCENAV4                     ║
+║          💎 PREMIUM SCRIPT EXPERIENCE                ║
+║          🔥 CUSTOM BEDWARS FEATURES                  ║
+║          🎨 CLEAN & MODERN INTERFACE                 ║
+║          🛠️ REGULAR DEVELOPMENT                      ║
+║          📦 CENTRALIZED SCRIPT LOADING               ║
+║                                                      ║
+║  ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━  ║
+║                                                      ║
+║          👑 WELCOME TO MELCENAV4                     ║
+║          ⚡ BUILT FOR PERFORMANCE                    ║
+║          💜 BUILT WITH STYLE                         ║
+║          🚀 BUILT TO STAND OUT                       ║
+║                                                      ║
+╚══════════════════════════════════════════════════════╝
+]]--[[
+MELCENAV4 VOIDWARE FRAMEWORK ENGINE
+QUANTUM NEBULA PHANTOM MATRIX
+VECTOR HYPERION CYBERNOVA
+ASTRAL INFINITY OVERDRIVE
+NEXUS PROTOCOL CORE SYSTEM
+ULTRAVIOLET SPECTRUM MODULE
+CRYSTAL DYNAMICS
+SHADOW INTERFACE
+OMEGA REGISTRY
+NOVA CONTROLLER
+HYPERDRIVE ENGINE
+VOID MATRIX
+PIXEL GENERATOR
+NEURAL NETWORK
+COSMIC FRAMEWORK
+GALAXY STRUCTURE
+INFINITY DATABASE
+RANDOMIZER SYSTEM
+DELTA CONFIGURATION
+SIGMA PROTOCOL
+ALPHA GENERATOR
+BETA CONTROLLER
+GAMMA ENGINE
+OMEGA FRAMEWORK
+CYBERNETIC CORE
+DIGITAL PHANTOM
+ASTRAL CONTROLLER
+QUANTUM REGISTRY
+MEGA STRUCTURE
+ULTRA PROCESSOR
+HYPER SYSTEM
+NEBULA CONFIG
+VOIDWARE NETWORK
+MELCENA CORE
+MELCENA ENGINE
+MELCENA PROTOCOL
+MELCENA REGISTRY
+MELCENA FRAMEWORK
+MELCENA SYSTEM
+MELCENA DEVELOPMENTelcena v4 loader --[[
+╔══════════════════════════════════════════════════════════════════╗
+║                                                                  ║
+║   ███╗   ███╗███████╗██╗      ██████╗███████╗███╗   ██╗ █████╗  ║
+║   ████╗ ████║██╔════╝██║     ██╔════╝██╔════╝████╗  ██║██╔══██╗ ║
+║   ██╔████╔██║█████╗  ██║     ██║     █████╗  ██╔██╗ ██║███████║ ║
+║   ██║╚██╔╝██║██╔══╝  ██║     ██║     ██╔══╝  ██║╚██╗██║██╔══██║ ║
+║   ██║ ╚═╝ ██║███████╗███████╗╚██████╗███████╗██║ ╚████║██║  ██║ ║
+║   ╚═╝     ╚═╝╚══════╝╚══════╝ ╚═════╝╚══════╝╚═╝  ╚═══╝╚═╝  ╚═╝ ║
+║                                                                  ║
+║                 🚀 MELCENAV4 LOADER 🚀                           ║
+║                    BEDWARS EDITION                               ║
+║                                                                  ║
+╠══════════════════════════════════════════════════════════════════╣
+║                                                                  ║
+║  👑 PROJECT INFORMATION                                          ║
+║  ──────────────────────────────────────────────────────────────  ║
+║  Developer       : MELCENAV4                                     ║
+║  Project         : BEDWARS                                       ║
+║  Framework       : MELCENAV4 CUSTOM                              ║
+║  Release         : VERSION 1.0                                   ║
+║  Status          : UNDER DEVELOPMENT                             ║
+║                                                                  ║
+╠══════════════════════════════════════════════════════════════════╣
+║                                                                  ║
+║  ⚡ PROJECT HIGHLIGHTS                                           ║
+║                                                                  ║
+║  💎 Custom-designed framework                                   ║
+║  🎨 Modern interface styling                                    ║
+║  🔥 Regular updates and improvements                            ║
+║  🛠️ Modular code organisation                                   ║
+║  📦 Centralised project structure                               ║
+║  🚀 Performance-focused development                             ║
+║  🌟 Custom branding and presentation                            ║
+║  🔧 Component-based architecture                                ║
+║  💜 Designed around the MELCENAV4 identity                      ║
+║                                                                  ║
+╠══════════════════════════════════════════════════════════════════╣
+║                                                                  ║
+║  🛡️ DEVELOPMENT PRINCIPLES                                      ║
+║                                                                  ║
+║  • Clean and organised code                                     ║
+║  • Consistent project structure                                 ║
+║  • Maintainable components                                     ║
+║  • Clear version identification                                 ║
+║  • Continuous development                                       ║
+║  • Improved user experience                                     ║
+║                                                                  ║
+╠══════════════════════════════════════════════════════════════════╣
+║                                                                  ║
+║  📢 IMPORTANT                                                   ║
+║                                                                  ║
+║  Thank you for checking out the MELCENAV4 project!              ║
+║  Development and improvements are ongoing.                      ║
+║                                                                  ║
+║  👑 MELCENAV4 - BUILT DIFFERENT                                  ║
+║  ⚡ POWERED BY CREATIVITY                                        ║
+║  💜 MADE WITH DEDICATION                                         ║
+║  🚀 ALWAYS EVOLVING                                              ║
+║                                                                  ║
+╚══════════════════════════════════════════════════════════════════╝--[[
+╔══════════════════════════════════════════════════════╗
+║                                                      ║
+║          🚀 MELCENAV4 LOADER 🚀                      ║
+║                                                      ║
+║          ⚡ POWERED BY MELCENAV4                     ║
+║          💎 PREMIUM SCRIPT EXPERIENCE                ║
+║          🔥 CUSTOM BEDWARS FEATURES                  ║
+║          🎨 CLEAN & MODERN INTERFACE                 ║
+║          🛠️ REGULAR DEVELOPMENT                      ║
+║          📦 CENTRALIZED SCRIPT LOADING               ║
+║                                                      ║
+║  ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━  ║
+║                                                      ║
+║          👑 WELCOME TO MELCENAV4                     ║
+║          ⚡ BUILT FOR PERFORMANCE                    ║
+║          💜 BUILT WITH STYLE                         ║
+║          🚀 BUILT TO STAND OUT                       ║
+║                                                      ║
+╚══════════════════════════════════════════════════════╝
+]]--[[
+MELCENAV4 VOIDWARE FRAMEWORK ENGINE
+QUANTUM NEBULA PHANTOM MATRIX
+VECTOR HYPERION CYBERNOVA
+ASTRAL INFINITY OVERDRIVE
+NEXUS PROTOCOL CORE SYSTEM
+ULTRAVIOLET SPECTRUM MODULE
+CRYSTAL DYNAMICS
+SHADOW INTERFACE
+OMEGA REGISTRY
+NOVA CONTROLLER
+HYPERDRIVE ENGINE
+VOID MATRIX
+PIXEL GENERATOR
+NEURAL NETWORK
+COSMIC FRAMEWORK
+GALAXY STRUCTURE
+INFINITY DATABASE
+RANDOMIZER SYSTEM
+DELTA CONFIGURATION
+SIGMA PROTOCOL
+ALPHA GENERATOR
+BETA CONTROLLER
+GAMMA ENGINE
+OMEGA FRAMEWORK
+CYBERNETIC CORE
+DIGITAL PHANTOM
+ASTRAL CONTROLLER
+QUANTUM REGISTRY
+MEGA STRUCTURE
+ULTRA PROCESSOR
+HYPER SYSTEM
+NEBULA CONFIG
+VOIDWARE NETWORK
+MELCENA CORE
+MELCENA ENGINE
+MELCENA PROTOCOL
+MELCENA REGISTRY
+MELCENA FRAMEWORK
+MELCENA SYSTEM
+MELCENA DEVELOPMENT
 local MELCENA_KEY="key=free2027"
 local MELCENA_KEY_FILE="melcenascriptz_key.txt"
 local MELCENA_GET_KEY_URL="https://loot-link.com/s?wlVnw2P2"
@@ -15022,7 +15863,7 @@ end
 end)
 pcall(function()
 local flossTrack
-local floss=ax.Categories.Utility:CreateModule{Name='Floss',Function=function(on)
+local floss=ax.Cat.Categories.Utility:CreateModule{Name='Floss',Function=function(on)
 local player=K.Services.Players.LocalPlayer
 local char=player and player.Character
 local hum=char and char:FindFirstChildOfClass('Humanoid')
@@ -15196,7 +16037,7 @@ hum.HealthDisplayType=Enum.HumanoidHealthDisplayType.DisplayWhenDamaged
 end
 end
 end
-invis=ax.Categories.Render:CreateModule{Name='Invisible',Function=function(on)apply(on)end,Tooltip='Hides your character locally.'}
+invis=ax.Cat.Categories.Render:CreateModule{Name='Invisible',Function=function(on)apply(on)end,Tooltip='Hides your character locally.'}
 real=invis:CreateToggle{Name='Real Invisible',Default=false,Tooltip='Also removes collisions, name and health display.'}
 K.Invisible=invis
 K.RealInvisible=real
@@ -15226,10 +16067,11 @@ hum.DisplayDistanceType=state and Enum.HumanoidDisplayDistanceType.None or Enum.
 hum.HealthDisplayType=state and Enum.HumanoidHealthDisplayType.AlwaysOff or Enum.HumanoidHealthDisplayType.DisplayWhenDamaged
 end
 end
-local realInvis=ax.Categories.Render:CreateModule{Name='Real Invisible',Function=function(on)applyReal(on)end,Tooltip='Fully hides your character and removes collision locally.'}
+local realInvis=ax.Cat.Categories.Render:CreateModule{Name='Real Invisible',Function=function(on)applyReal(on)end,Tooltip='Fully hides your character and removes collision locally.'}
 K.RealInvisibleModule=realInvis
+print('[melcenascriptz] Real Invisible loaded')
 local fastBow
-fastBow=ax.Categories.Combat:CreateModule{Name='Fast Bow',Function=function(on)
+fastBow=ax.Cat.Categories.Combat:CreateModule{Name='Fast Bow',Function=function(on)
 if not on then return end
 task.spawn(function()
 while fastBow.Enabled do
@@ -15243,9 +16085,21 @@ end
 end)
 end,Tooltip='Removes the wait between bow shots by spamming tool activation.'}
 K.FastBow=fastBow
+print('[melcenascriptz] Fast Bow loaded')
+pcall(function()
+local pa=ax.Modules['ProjectileAura']
+if pa and pa.Options then
+for _,opt in pairs(pa.Options)do
+if opt.Name=='Fire Rate'then
+if opt.Min~=nil then opt.Min=0.01 end
+if opt.Max~=nil then opt.Max=0.03 end
+end
+end
+end
+end)
 local voidPart
 local voidBypass
-voidBypass=ax.Categories.Blatant:CreateModule{Name='Void Bypass',Function=function(on)
+voidBypass=ax.Cat.Categories.Blatant:CreateModule{Name='Void Bypass',Function=function(on)
 if on then
 if not voidPart then
 voidPart=Instance.new("Part")
@@ -15263,6 +16117,7 @@ voidPart=nil
 end
 end,Tooltip='Puts an invisible floor under you in the void.'}
 K.VoidBypass=voidBypass
+print('[melcenascriptz] Void Bypass loaded')
 RunService.Heartbeat:Connect(function()
 if voidPart and voidBypass.Enabled then
 local char=LocalPlayer.Character
@@ -15292,13 +16147,14 @@ end
 return true
 end
 local share
-share=ax.Categories.Utility:CreateModule{Name='Share Configs',Function=function(on)
+share=ax.Cat.Categories.Utility:CreateModule{Name='Share Configs',Function=function(on)
 if on then
 pcall(function()setclipboard(exportConfig())end)
 task.defer(function()if share.Enabled then share:Toggle()end end)
 end
 end,Tooltip='Copies your enabled modules to the clipboard as JSON.'}
 K.ShareConfigs=share
+print('[melcenascriptz] Share Configs loaded')
 K.ExportConfig=exportConfig
 K.ImportConfig=importConfig
 end)
