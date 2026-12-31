@@ -15022,7 +15022,7 @@ end
 end)
 pcall(function()
 local flossTrack
-local floss=ax.Cat.Categories.Utility:CreateModule{Name='Floss',Function=function(on)
+local floss=ax.Categories.Utility:CreateModule{Name='Floss',Function=function(on)
 local player=K.Services.Players.LocalPlayer
 local char=player and player.Character
 local hum=char and char:FindFirstChildOfClass('Humanoid')
@@ -15196,7 +15196,7 @@ hum.HealthDisplayType=Enum.HumanoidHealthDisplayType.DisplayWhenDamaged
 end
 end
 end
-invis=ax.Cat.Categories.Render:CreateModule{Name='Invisible',Function=function(on)apply(on)end,Tooltip='Hides your character locally.'}
+invis=ax.Categories.Render:CreateModule{Name='Invisible',Function=function(on)apply(on)end,Tooltip='Hides your character locally.'}
 real=invis:CreateToggle{Name='Real Invisible',Default=false,Tooltip='Also removes collisions, name and health display.'}
 K.Invisible=invis
 K.RealInvisible=real
@@ -15228,7 +15228,6 @@ end
 end
 local realInvis=ax.Cat.Categories.Render:CreateModule{Name='Real Invisible',Function=function(on)applyReal(on)end,Tooltip='Fully hides your character and removes collision locally.'}
 K.RealInvisibleModule=realInvis
-print('[melcenascriptz] Real Invisible loaded')
 local fastBow
 fastBow=ax.Cat.Categories.Combat:CreateModule{Name='Fast Bow',Function=function(on)
 if not on then return end
@@ -15244,18 +15243,6 @@ end
 end)
 end,Tooltip='Removes the wait between bow shots by spamming tool activation.'}
 K.FastBow=fastBow
-print('[melcenascriptz] Fast Bow loaded')
-pcall(function()
-local pa=ax.Modules['ProjectileAura']
-if pa and pa.Options then
-for _,opt in pairs(pa.Options)do
-if opt.Name=='Fire Rate'then
-if opt.Min~=nil then opt.Min=0.01 end
-if opt.Max~=nil then opt.Max=0.03 end
-end
-end
-end
-end)
 local voidPart
 local voidBypass
 voidBypass=ax.Cat.Categories.Blatant:CreateModule{Name='Void Bypass',Function=function(on)
@@ -15276,7 +15263,6 @@ voidPart=nil
 end
 end,Tooltip='Puts an invisible floor under you in the void.'}
 K.VoidBypass=voidBypass
-print('[melcenascriptz] Void Bypass loaded')
 RunService.Heartbeat:Connect(function()
 if voidPart and voidBypass.Enabled then
 local char=LocalPlayer.Character
@@ -15313,7 +15299,6 @@ task.defer(function()if share.Enabled then share:Toggle()end end)
 end
 end,Tooltip='Copies your enabled modules to the clipboard as JSON.'}
 K.ShareConfigs=share
-print('[melcenascriptz] Share Configs loaded')
 K.ExportConfig=exportConfig
 K.ImportConfig=importConfig
 end)
