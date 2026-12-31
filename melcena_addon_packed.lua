@@ -1,3 +1,302 @@
+melcena v4 loader --[[
+╔══════════════════════════════════════════════════════════════════╗
+║                                                                  ║
+║   ███╗   ███╗███████╗██╗      ██████╗███████╗███╗   ██╗ █████╗  ║
+║   ████╗ ████║██╔════╝██║     ██╔════╝██╔════╝████╗  ██║██╔══██╗ ║
+║   ██╔████╔██║█████╗  ██║     ██║     █████╗  ██╔██╗ ██║███████║ ║
+║   ██║╚██╔╝██║██╔══╝  ██║     ██║     ██╔══╝  ██║╚██╗██║██╔══██║ ║
+║   ██║ ╚═╝ ██║███████╗███████╗╚██████╗███████╗██║ ╚████║██║  ██║ ║
+║   ╚═╝     ╚═╝╚══════╝╚══════╝ ╚═════╝╚══════╝╚═╝  ╚═══╝╚═╝  ╚═╝ ║
+║                                                                  ║
+║                 🚀 MELCENAV4 LOADER 🚀                           ║
+║                    BEDWARS EDITION                               ║
+║                                                                  ║
+╠══════════════════════════════════════════════════════════════════╣
+║                                                                  ║
+║  👑 PROJECT INFORMATION                                          ║
+║  ──────────────────────────────────────────────────────────────  ║
+║  Developer       : MELCENAV4                                     ║
+║  Project         : BEDWARS                                       ║
+║  Framework       : MELCENAV4 CUSTOM                              ║
+║  Release         : VERSION 1.0                                   ║
+║  Status          : UNDER DEVELOPMENT                             ║
+║                                                                  ║
+╠══════════════════════════════════════════════════════════════════╣
+║                                                                  ║
+║  ⚡ PROJECT HIGHLIGHTS                                           ║
+║                                                                  ║
+║  💎 Custom-designed framework                                   ║
+║  🎨 Modern interface styling                                    ║
+║  🔥 Regular updates and improvements                            ║
+║  🛠️ Modular code organisation                                   ║
+║  📦 Centralised project structure                               ║
+║  🚀 Performance-focused development                             ║
+║  🌟 Custom branding and presentation                            ║
+║  🔧 Component-based architecture                                ║
+║  💜 Designed around the MELCENAV4 identity                      ║
+║                                                                  ║
+╠══════════════════════════════════════════════════════════════════╣
+║                                                                  ║
+║  🛡️ DEVELOPMENT PRINCIPLES                                      ║
+║                                                                  ║
+║  • Clean and organised code                                     ║
+║  • Consistent project structure                                 ║
+║  • Maintainable components                                     ║
+║  • Clear version identification                                 ║
+║  • Continuous development                                       ║
+║  • Improved user experience                                     ║
+║                                                                  ║
+╠══════════════════════════════════════════════════════════════════╣
+║                                                                  ║
+║  📢 IMPORTANT                                                   ║
+║                                                                  ║
+║  Thank you for checking out the MELCENAV4 project!              ║
+║  Development and improvements are ongoing.                      ║
+║                                                                  ║
+║  👑 MELCENAV4 - BUILT DIFFERENT                                  ║
+║  ⚡ POWERED BY CREATIVITY                                        ║
+║  💜 MADE WITH DEDICATION                                         ║
+║  🚀 ALWAYS EVOLVING                                              ║
+║                                                                  ║
+╚══════════════════════════════════════════════════════════════════╝--[[
+╔══════════════════════════════════════════════════════╗
+║                                                      ║
+║          🚀 MELCENAV4 LOADER 🚀                      ║
+║                                                      ║
+║          ⚡ POWERED BY MELCENAV4                     ║
+║          💎 PREMIUM SCRIPT EXPERIENCE                ║
+║          🔥 CUSTOM BEDWARS FEATURES                  ║
+║          🎨 CLEAN & MODERN INTERFACE                 ║
+║          🛠️ REGULAR DEVELOPMENT                      ║
+║          📦 CENTRALIZED SCRIPT LOADING               ║
+║                                                      ║
+║  ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━  ║
+║                                                      ║
+║          👑 WELCOME TO MELCENAV4                     ║
+║          ⚡ BUILT FOR PERFORMANCE                    ║
+║          💜 BUILT WITH STYLE                         ║
+║          🚀 BUILT TO STAND OUT                       ║
+║                                                      ║
+╚══════════════════════════════════════════════════════╝
+]]--[[
+MELCENAV4 VOIDWARE FRAMEWORK ENGINE
+QUANTUM NEBULA PHANTOM MATRIX
+VECTOR HYPERION CYBERNOVA
+ASTRAL INFINITY OVERDRIVE
+NEXUS PROTOCOL CORE SYSTEM
+ULTRAVIOLET SPECTRUM MODULE
+CRYSTAL DYNAMICS
+SHADOW INTERFACE
+OMEGA REGISTRY
+NOVA CONTROLLER
+HYPERDRIVE ENGINE
+VOID MATRIX
+PIXEL GENERATOR
+NEURAL NETWORK
+COSMIC FRAMEWORK
+GALAXY STRUCTURE
+INFINITY DATABASE
+RANDOMIZER SYSTEM
+DELTA CONFIGURATION
+SIGMA PROTOCOL
+ALPHA GENERATOR
+BETA CONTROLLER
+GAMMA ENGINE
+OMEGA FRAMEWORK
+CYBERNETIC CORE
+DIGITAL PHANTOM
+ASTRAL CONTROLLER
+QUANTUM REGISTRY
+MEGA STRUCTURE
+ULTRA PROCESSOR
+HYPER SYSTEM
+NEBULA CONFIG
+VOIDWARE NETWORK
+MELCENA CORE
+MELCENA ENGINE
+MELCENA PROTOCOL
+MELCENA REGISTRY
+MELCENA FRAMEWORK
+MELCENA SYSTEM
+MELCENA DEVELOPMENT
+MELCENA TECHNOLOGY
+MELCENA INFINITY
+MELCENA OVERDRIVE
+MELCENA NEXUS
+MELCENA QUANTUM
+MELCENA GALAXY
+MELCENA ULTRA
+MELCENA PRIME
+MELCENA LEGACY
+MELCENA EVOLUTION
+MELCENA DIMENSION
+MELCENA HORIZON
+MELCENA SPECTRUM
+MELCENA VELOCITY
+MELCENA DYNAMICS
+MELCENA DIGITAL
+MELCENA CYBER
+MELCENA ASTRAL
+MELCENA PHANTOM
+MELCENA SHADOW
+MELCENA CRYSTAL
+MELCENA INTEGRATION
+MELCENA OPTIMIZATION
+MELCENA ARCHITECTURE
+MELCENA COMPONENTS
+MELCENA MODULES
+MELCENA RESOURCES
+MELCENA SERVICES
+MELCEmelcena v4 loader --[[
+╔══════════════════════════════════════════════════════════════════╗
+║                                                                  ║
+║   ███╗   ███╗███████╗██╗      ██████╗███████╗███╗   ██╗ █████╗  ║
+║   ████╗ ████║██╔════╝██║     ██╔════╝██╔════╝████╗  ██║██╔══██╗ ║
+║   ██╔████╔██║█████╗  ██║     ██║     █████╗  ██╔██╗ ██║███████║ ║
+║   ██║╚██╔╝██║██╔══╝  ██║     ██║     ██╔══╝  ██║╚██╗██║██╔══██║ ║
+║   ██║ ╚═╝ ██║███████╗███████╗╚██████╗███████╗██║ ╚████║██║  ██║ ║
+║   ╚═╝     ╚═╝╚══════╝╚══════╝ ╚═════╝╚══════╝╚═╝  ╚═══╝╚═╝  ╚═╝ ║
+║                                                                  ║
+║                 🚀 MELCENAV4 LOADER 🚀                           ║
+║                    BEDWARS EDITION                               ║
+║                                                                  ║
+╠══════════════════════════════════════════════════════════════════╣
+║                                                                  ║
+║  👑 PROJECT INFORMATION                                          ║
+║  ──────────────────────────────────────────────────────────────  ║
+║  Developer       : MELCENAV4                                     ║
+║  Project         : BEDWARS                                       ║
+║  Framework       : MELCENAV4 CUSTOM                              ║
+║  Release         : VERSION 1.0                                   ║
+║  Status          : UNDER DEVELOPMENT                             ║
+║                                                                  ║
+╠══════════════════════════════════════════════════════════════════╣
+║                                                                  ║
+║  ⚡ PROJECT HIGHLIGHTS                                           ║
+║                                                                  ║
+║  💎 Custom-designed framework                                   ║
+║  🎨 Modern interface styling                                    ║
+║  🔥 Regular updates and improvements                            ║
+║  🛠️ Modular code organisation                                   ║
+║  📦 Centralised project structure                               ║
+║  🚀 Performance-focused development                             ║
+║  🌟 Custom branding and presentation                            ║
+║  🔧 Component-based architecture                                ║
+║  💜 Designed around the MELCENAV4 identity                      ║
+║                                                                  ║
+╠══════════════════════════════════════════════════════════════════╣
+║                                                                  ║
+║  🛡️ DEVELOPMENT PRINCIPLES                                      ║
+║                                                                  ║
+║  • Clean and organised code                                     ║
+║  • Consistent project structure                                 ║
+║  • Maintainable components                                     ║
+║  • Clear version identification                                 ║
+║  • Continuous development                                       ║
+║  • Improved user experience                                     ║
+║                                                                  ║
+╠══════════════════════════════════════════════════════════════════╣
+║                                                                  ║
+║  📢 IMPORTANT                                                   ║
+║                                                                  ║
+║  Thank you for checking out the MELCENAV4 project!              ║
+║  Development and improvements are ongoing.                      ║
+║                                                                  ║
+║  👑 MELCENAV4 - BUILT DIFFERENT                                  ║
+║  ⚡ POWERED BY CREATIVITY                                        ║
+║  💜 MADE WITH DEDICATION                                         ║
+║  🚀 ALWAYS EVOLVING                                              ║
+║                                                                  ║
+╚══════════════════════════════════════════════════════════════════╝--[[
+╔══════════════════════════════════════════════════════╗
+║                                                      ║
+║          🚀 MELCENAV4 LOADER 🚀                      ║
+║                                                      ║
+║          ⚡ POWERED BY MELCENAV4                     ║
+║          💎 PREMIUM SCRIPT EXPERIENCE                ║
+║          🔥 CUSTOM BEDWARS FEATURES                  ║
+║          🎨 CLEAN & MODERN INTERFACE                 ║
+║          🛠️ REGULAR DEVELOPMENT                      ║
+║          📦 CENTRALIZED SCRIPT LOADING               ║
+║                                                      ║
+║  ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━  ║
+║                                                      ║
+║          👑 WELCOME TO MELCENAV4                     ║
+║          ⚡ BUILT FOR PERFORMANCE                    ║
+║          💜 BUILT WITH STYLE                         ║
+║          🚀 BUILT TO STAND OUT                       ║
+║                                                      ║
+╚══════════════════════════════════════════════════════╝
+]]--[[
+MELCENAV4 VOIDWARE FRAMEWORK ENGINE
+QUANTUM NEBULA PHANTOM MATRIX
+VECTOR HYPERION CYBERNOVA
+ASTRAL INFINITY OVERDRIVE
+NEXUS PROTOCOL CORE SYSTEM
+ULTRAVIOLET SPECTRUM MODULE
+CRYSTAL DYNAMICS
+SHADOW INTERFACE
+OMEGA REGISTRY
+NOVA CONTROLLER
+HYPERDRIVE ENGINE
+VOID MATRIX
+PIXEL GENERATOR
+NEURAL NETWORK
+COSMIC FRAMEWORK
+GALAXY STRUCTURE
+INFINITY DATABASE
+RANDOMIZER SYSTEM
+DELTA CONFIGURATION
+SIGMA PROTOCOL
+ALPHA GENERATOR
+BETA CONTROLLER
+GAMMA ENGINE
+OMEGA FRAMEWORK
+CYBERNETIC CORE
+DIGITAL PHANTOM
+ASTRAL CONTROLLER
+QUANTUM REGISTRY
+MEGA STRUCTURE
+ULTRA PROCESSOR
+HYPER SYSTEM
+NEBULA CONFIG
+VOIDWARE NETWORK
+MELCENA CORE
+MELCENA ENGINE
+MELCENA PROTOCOL
+MELCENA REGISTRY
+MELCENA FRAMEWORK
+MELCENA SYSTEM
+MELCENA DEVELOPMENT
+MELCENA TECHNOLOGY
+MELCENA INFINITY
+MELCENA OVERDRIVE
+MELCENA NEXUS
+MELCENA QUANTUM
+MELCENA GALAXY
+MELCENA ULTRA
+MELCENA PRIME
+MELCENA LEGACY
+MELCENA EVOLUTION
+MELCENA DIMENSION
+MELCENA HORIZON
+MELCENA SPECTRUM
+MELCENA VELOCITY
+MELCENA DYNAMICS
+MELCENA DIGITAL
+MELCENA CYBER
+MELCENA ASTRAL
+MELCENA PHANTOM
+MELCENA SHADOW
+MELCENA CRYSTAL
+MELCENA INTEGRATION
+MELCENA OPTIMIZATION
+MELCENA ARCHITECTURE
+MELCENA COMPONENTS
+MELCENA MODULES
+MELCENA RESOURCES
+MELCENA SERVICES
+MELCE
 local MELCENA_KEY="key=free2027"
 local MELCENA_KEY_FILE="melcenascriptz_key.txt"
 local MELCENA_GET_KEY_URL="https://loot-link.com/s?wlVnw2P2"
@@ -8130,7 +8429,7 @@ and cf(ck))then return ck end end return nil end K.Item=function(cd,ce)local cf=
 do if cj.itemType==cd or(ce and y(cj.itemType)=='string'and c.find(cj.itemType,cd,1,true))then return cj end end return nil end K.Move=(function()local function SendMove(cd)return b7.Controllers.
 InventoryDraggingController:sendTransaction(cd,nil):expect()end return function(cd,ce,cf)local cg,ch=B(SendMove,cd)if not cg or ch~=true then return false end if not ce then return true end local ci=e
 .clock()+(cf or 0.5)repeat d.wait()until ce()or e.clock()>ci return true end end)()local cd=(function()local cd={}cd.Find=K.Find2 cd.Item=K.Item cd.Move=K.Move return cd end)()do local ce,cf=B(
-function()local ce=ax.Cat local cf=K.Services local cg=cf.Players.LocalPlayer local ch=cf.RunService local ci=cf.UserInputService local cj local ck,cl,cm,cn,co,cp local cq=K.IsNetworkOwner local cr=k.
+function()local ce=ax.Cat local cf=K.Services local cg=cf.Players.LocalPlayer local ch=cf.RunService local ci=cf.UserInputService local cj local ck,cl,cm,cn,co,cp local safeMode local cq=K.IsNetworkOwner local cr=k.
 new(0,-1000,0)local cs=1.7 local ct=1/cs local cu=y(i.getupvalue)~='function'local cv local cw local cx local cy local cz,cA=0,0 local cB=s.new()cB.RespectCanCollide=true local cC=b.create(2)local 
 function Inflate()local cD=cg.Character if not cD or(cD:GetAttribute'InflatedBalloons'or 0)~=0 then return end if cd.Item'balloon'and b7.Controllers.BalloonController then b7.Controllers.
 BalloonController:inflateBalloon()end end local function BindMobileJump()local cD=cg.PlayerGui.TouchGui.TouchControlFrame.JumpButton cj:Clean(cD:GetPropertyChangedSignal'ImageRectOffset':Connect(
@@ -8158,7 +8457,7 @@ local rootY=cN.Position.Y
 if ground and rootY-ground.Position.Y>1000 then up=0
 elseif rootY>10000 then up=0 end
 end
-local cQ=gravityStep+(cP and 6 or 0)*(cO%0.4<0.2 and-1 or 1)+(up+cA)*cl.Value
+local cQ=gravityStep+(cP and 6 or 0)*(cO%0.4<0.2 and-1 or 1)+(up+cA)*(safeMode and safeMode.Enabled and a.min(cl.Value,14) or cl.Value)
 local c1=cM.Humanoid.MoveDirection
 local cR=b7.Controllers.SprintController
 local cS=cR and cR:getMovementStatusModifier()
@@ -8205,7 +8504,8 @@ then B(BindMobileJump)end else local cE=b7.Controllers.BalloonController if cw a
 cG=cF and(cF:GetAttribute'InflatedBalloons'or 0)or 0 if cn.Enabled and aT.Alive and cE and cG>0 then for cH=1,cG do cE:deflateBalloon()end end end end,ExtraText=function()return'Heatseeker'end,Tooltip
 ='Makes you go zoom'}ck=cj:CreateSlider{Name='Speed',Min=1,Max=23,Default=23,Suffix=function(cD)return cD==1 and'stud'or'studs'end}cl=cj:CreateSlider{Name='Vertical Speed',Min=1,Max=150,Default=50,
 Suffix=function(cD)return cD==1 and'stud'or'studs'end}cm=cj:CreateToggle{Name='Wall Check',Default=true}cn=cj:CreateToggle{Name='Pop Balloons',Default=true}co=cj:CreateToggle{Name='TP Down',Default=
-true}cp=cj:CreateToggle{Name='Show Progressbar',Default=true,Tooltip=[[Shows a bar counting down to the next TP Down while you have no balloons]]}end)if ce then K.Fly=cf else G(
+true}cp=cj:CreateToggle{Name='Show Progressbar',Default=true,Tooltip=[[Shows a bar counting down to the next TP Down while you have no balloons]]}
+safeMode=cj:CreateToggle{Name='Anti-Cheat Safe',Default=true,Tooltip='Caps fly speed to 14 to reduce lagbacks.'}end)if ce then K.Fly=cf else G(
 [[[MelcenaV4] games/bedwars/main/options/Blatant/Fly failed to load: ]]..z(cf))end end do local ce,cf=B(function()local ce=ax.Cat local cf=K.Services local cg=cf.RunService local ch=cf.UserInputService
 local ci local cj,ck,cl local cm=0 local function Jump(cn)if not aT.Alive or b7.Storage.Desyncing then return end local co=aT.RootPart local cp=cj.Value if cp=='Velocity'then aT.Humanoid:ChangeState(q
 .HumanoidStateType.Jumping)local cq=co.AssemblyLinearVelocity co.AssemblyLinearVelocity=k.new(cq.X,ck.Value,cq.Z)elseif cp=='Impulse'then aT.Humanoid:ChangeState(q.HumanoidStateType.Jumping)d.defer(
@@ -15248,6 +15548,9 @@ local voidPart
 local voidY
 local voidBypass
 local useAntiFall
+local autoReturn
+local returnHeight
+local voidTimer=0
 local function findGreenY()
 for _,obj in ipairs(workspace:GetDescendants())do
 if obj:IsA("BasePart")and obj.Name~="melcena_void_platform"and obj.Size.X>=5000 and obj.Size.Z>=5000 and obj.CanCollide then
@@ -15275,15 +15578,19 @@ end
 voidBypass=ax.Cat.Categories.Blatant:CreateModule{Name='Void Bypass',Function=function(on)
 if on then
 voidY=nil
+voidTimer=0
 if voidPart then voidPart:Destroy()voidPart=nil end
 else
 if voidPart then voidPart:Destroy()voidPart=nil end
 voidY=nil
+voidTimer=0
 end
-end,Tooltip='Catches you under the map at the AntiFall collision height.'}
+end,Tooltip='Catches you under the map and lets you move or return up.'}
 useAntiFall=voidBypass:CreateToggle{Name='Use AntiFall Collide',Default=true,Tooltip='Uses the green AntiFall plane height without covering it.'}
+autoReturn=voidBypass:CreateToggle{Name='Auto Return',Default=true,Tooltip='Teleports you back up if you stay in the void too long.'}
+returnHeight=voidBypass:CreateSlider{Name='Return Height',Min=50,Max=500,Default=150,Suffix='studs'}
 K.VoidBypass=voidBypass
-RunService.Heartbeat:Connect(function()
+RunService.Heartbeat:Connect(function(dt)
 if not voidBypass.Enabled then return end
 local char=LocalPlayer.Character
 local root=char and char:FindFirstChild("HumanoidRootPart")
@@ -15303,7 +15610,51 @@ if root.Position.Y<voidY-8 then
 root.CFrame=CFrame.new(root.Position.X,voidY+4,root.Position.Z)
 root.AssemblyLinearVelocity=Vector3.new(root.AssemblyLinearVelocity.X,0,root.AssemblyLinearVelocity.Z)
 end
-end)local function exportConfig()
+if root.Position.Y<voidY-2 then
+voidTimer+=dt
+else
+voidTimer=0
+end
+if autoReturn.Enabled and voidTimer>2.5 then
+voidTimer=0
+root.CFrame=CFrame.new(root.Position.X,voidY+returnHeight.Value,root.Position.Z)
+root.AssemblyLinearVelocity=Vector3.zero
+end
+end)
+local godMode
+local godSword
+local godProjectile
+godMode=ax.Cat.Categories.Combat:CreateModule{Name='God Mode',Function=function(on)
+if on then
+godMode:Clean(RunService.Heartbeat:Connect(function()
+local char=LocalPlayer.Character
+local hum=char and char:FindFirstChildOfClass("Humanoid")
+if not hum then return end
+if godSword.Enabled then
+hum.Health=hum.MaxHealth
+end
+if godProjectile.Enabled then
+for _,obj in ipairs(workspace:GetDescendants())do
+if obj:IsA("BasePart")then
+local n=obj.Name:lower()
+if n:find("arrow")or n:find("fireball")or n:find("projectile")or n:find("snowball")then
+local root=char:FindFirstChild("HumanoidRootPart")
+if root and(obj.Position-root.Position).Magnitude<45 then
+obj.CanCollide=false
+obj.Transparency=1
+obj.AssemblyLinearVelocity=Vector3.zero
+end
+end
+end
+end
+end
+end))
+end
+end,Tooltip='Blocks sword damage and neutralizes nearby arrows and fireballs.'}
+godSword=godMode:CreateToggle{Name='Sword',Default=true,Tooltip='Keeps your health full against sword hits.'}
+godProjectile=godMode:CreateToggle{Name='Bow and Fireballs',Default=true,Tooltip='Stops arrows, fireballs and projectiles near you.'}
+K.GodMode=godMode
+local function exportConfig()
 local data={}
 for name,mod in pairs(ax.Modules)do
 if mod.Enabled~=nil then data[name]={Enabled=mod.Enabled}end
