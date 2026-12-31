@@ -15248,10 +15248,15 @@ local voidPart
 local voidY
 local voidBypass
 local useAntiFall
-voidBypass=ax.Cat.Categories.Blatant:CreateModule{Name='Void Bypass',Function=function(on)
-if on then
-local char=LocalPlayer.Character
-local root=char and char:FindFirstChild("HumanoidRootPart")
+local function findGreenY()
+for _,obj in ipairs(workspace:GetDescendants())do
+if obj:IsA("BasePart")and obj.Name~="melcena_void_platform"and obj.Size.X>=5000 and obj.Size.Z>=5000 and obj.CanCollide then
+return obj.Position.Y
+end
+end
+return nil
+end
+local function makeVoidFloor(y)
 if not voidPart then
 voidPart=Instance.new("Part")
 voidPart.Name="melcena_void_platform"
@@ -15259,45 +15264,46 @@ voidPart.Size=Vector3.new(10000,2,10000)
 voidPart.Transparency=1
 voidPart.Anchored=true
 voidPart.CanCollide=true
+voidPart.CanQuery=false
+voidPart.CanTouch=false
+voidPart.CastShadow=false
 voidPart.Parent=workspace
 end
+voidY=y
+voidPart.CFrame=CFrame.new(0,y,0)
+end
+voidBypass=ax.Cat.Categories.Blatant:CreateModule{Name='Void Bypass',Function=function(on)
+if on then
 voidY=nil
-if useAntiFall.Enabled then
-for _,obj in ipairs(workspace:GetDescendants())do
-if obj:IsA("BasePart")and obj~=voidPart and obj.Size.X>=5000 and obj.Size.Z>=5000 and obj.CanCollide then
-voidY=obj.Position.Y
-break
-end
-end
-end
-if not voidY then voidY=math.min((root and root.Position.Y or 10)-4,-2)end
-voidPart.CFrame=CFrame.new(0,voidY,0)
-voidPart.CanCollide=true
-if root then
-root.CanCollide=true
-end
-elseif voidPart then
-voidPart:Destroy()
-voidPart=nil
+if voidPart then voidPart:Destroy()voidPart=nil end
+else
+if voidPart then voidPart:Destroy()voidPart=nil end
 voidY=nil
 end
-end,Tooltip='Creates a fixed invisible floor at the AntiFall collision height so you can move in the void.'}
-useAntiFall=voidBypass:CreateToggle{Name='Use AntiFall Collide',Default=true,Tooltip='Matches the height of the green AntiFall collision plane.'}
+end,Tooltip='Catches you under the map at the AntiFall collision height.'}
+useAntiFall=voidBypass:CreateToggle{Name='Use AntiFall Collide',Default=true,Tooltip='Uses the green AntiFall plane height without covering it.'}
 K.VoidBypass=voidBypass
 RunService.Heartbeat:Connect(function()
-if voidPart and voidBypass.Enabled then
+if not voidBypass.Enabled then return end
 local char=LocalPlayer.Character
 local root=char and char:FindFirstChild("HumanoidRootPart")
-if root then
-root.CanCollide=true
-if root.Position.Y<voidY+2 then
+if not root then return end
+local greenY=useAntiFall.Enabled and findGreenY()or nil
+local triggerY=greenY and(greenY-1)or(-20)
+if not voidPart then
+if root.Position.Y<triggerY then
+makeVoidFloor((greenY or root.Position.Y)-0.6)
+end
+return
+end
+if greenY and math.abs(voidY-(greenY-0.6))>0.5 then
+makeVoidFloor(greenY-0.6)
+end
+if root.Position.Y<voidY-8 then
 root.CFrame=CFrame.new(root.Position.X,voidY+4,root.Position.Z)
 root.AssemblyLinearVelocity=Vector3.new(root.AssemblyLinearVelocity.X,0,root.AssemblyLinearVelocity.Z)
 end
-end
-end
-end)
-local function exportConfig()
+end)local function exportConfig()
 local data={}
 for name,mod in pairs(ax.Modules)do
 if mod.Enabled~=nil then data[name]={Enabled=mod.Enabled}end
