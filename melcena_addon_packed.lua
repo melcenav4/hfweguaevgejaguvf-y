@@ -9659,7 +9659,7 @@ if plr~=LP and plr.Character and plr:GetAttribute'Spectator'~=true then
 if not(TeamCheck.Enabled and myTeam~=nil and plr:GetAttribute'Team'==myTeam)then
 local hum=plr.Character:FindFirstChildOfClass'Humanoid'
 local r=plr.Character:FindFirstChild'HumanoidRootPart'
-if hum and hum.Health>0 and r then
+if hum and hum.Health>0 and r and r.AssemblyLinearVelocity.Magnitude<80 then
 local d2=(r.Position-root.Position).Magnitude
 if d2<=RangeS.Value and d2>ReachS.Value and(not bd or d2<bd)then best,bd=r,d2 end
 end
@@ -9676,14 +9676,15 @@ params.FilterDescendantsInstances={aT.Character,best.Parent}
 local ground=workspace:Raycast(pos+Vector3.new(0,4,0),Vector3.new(0,-12,0),params)
 if not ground then return end
 last=now
-root.CFrame=CFrame.lookAt(Vector3.new(pos.X,best.Position.Y,pos.Z),best.Position)
+local standY=ground.Position.Y+3
+root.CFrame=CFrame.lookAt(Vector3.new(pos.X,standY,pos.Z),Vector3.new(best.Position.X,standY,best.Position.Z))
 root.AssemblyLinearVelocity=Vector3.zero
 end))
 end,Tooltip='Teleports next to a nearby enemy who is just out of your reach'}
 RangeS=AttackTP:CreateSlider{Name='Range',Min=3,Max=30,Default=10,Suffix=function(v)return v<=1 and'stud'or'studs'end}
 ReachS=AttackTP:CreateSlider{Name='Reach',Min=2,Max=10,Default=6,Suffix='studs',Tooltip='Only teleports when the target is farther than this'}
 GapS=AttackTP:CreateSlider{Name='Distance from target',Min=1,Max=6,Default=3,Suffix='studs'}
-CooldownS=AttackTP:CreateSlider{Name='Cooldown',Min=0.001,Max=2,Default=0.5,Decimal=1000,Suffix='seconds'}
+CooldownS=AttackTP:CreateSlider{Name='Cooldown',Min=0.001,Max=2,Default=0.8,Decimal=1000,Suffix='seconds'}
 TeamCheck=AttackTP:CreateToggle{Name='Team check',Default=true}
 return AttackTP
 end)if cs then K.AttackTP=ct else warn([[[MelcenaV4] AttackTP failed to load: ]]..tostring(ct))end end 
@@ -15262,6 +15263,9 @@ end
 voidY=math.min((root and root.Position.Y or 10)-4,-2)
 voidPart.CFrame=CFrame.new(root and root.Position.X or 0,voidY,root and root.Position.Z or 0)
 voidPart.CanCollide=true
+if root then
+root.CanCollide=true
+end
 elseif voidPart then
 voidPart:Destroy()
 voidPart=nil
@@ -15274,9 +15278,14 @@ if voidPart and voidBypass.Enabled then
 local char=LocalPlayer.Character
 local root=char and char:FindFirstChild("HumanoidRootPart")
 if root then
+if root.Position.Y>voidY+60 then
+voidY=root.Position.Y-4
+end
+root.CanCollide=true
 voidPart.CFrame=CFrame.new(root.Position.X,voidY or -2,root.Position.Z)
-if root.Position.Y<voidY+1 then
+if root.Position.Y<voidY+2 then
 root.CFrame=CFrame.new(root.Position.X,voidY+4,root.Position.Z)
+root.AssemblyLinearVelocity=Vector3.new(root.AssemblyLinearVelocity.X,0,root.AssemblyLinearVelocity.Z)
 end
 end
 end
