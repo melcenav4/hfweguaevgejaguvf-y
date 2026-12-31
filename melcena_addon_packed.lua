@@ -1,3 +1,4 @@
+print("[melcenascriptz] sub to melcenascriptz")
 local a,b,c,d,e,f,g,h,i,j,k,l,m,n,o,p,q,r,s,t,u,v,w,x,y,z,A,B,C,D,E,F,G,H,I,J=math,table,string,task,os,bit32,buffer,coroutine,debug,Vector2,Vector3,CFrame,Color3,UDim,UDim2,Instance,Enum,Ray,
 RaycastParams,TweenInfo,Random,game,workspace,typeof,type,tostring,tonumber,pcall,select,rawget,next,tick,warn,assert,shared,setmetatable I.CatModules=I.CatModules or{}I.CatSections=I.CatSections or{}
 local K={}I.BundleStart,I.BundleFrame=e.clock(),0 local function BundlePause()I.BundleGap=e.clock()if I.BundleFrame and e.clock()-I.BundleFrame>(e.clock()-I.BundleStart>0.6 and 0.25 or 0.2)and h.
@@ -14992,5 +14993,80 @@ end
 if LocalPlayer.Character then watchCharacter(LocalPlayer.Character)end
 LocalPlayer.CharacterAdded:Connect(watchCharacter)
 K.AutoWinRetreat={Start=startRetreat,IsRetreating=function()return retreating end}
+end)
+pcall(function()
+local Players=game:GetService("Players")
+local LocalPlayer=Players.LocalPlayer
+local playerGui=LocalPlayer:WaitForChild("PlayerGui")
+local gui=Instance.new("ScreenGui")
+gui.Name="melcenascriptz_watermark"
+gui.ResetOnSpawn=false
+gui.IgnoreGuiInset=true
+gui.DisplayOrder=0
+gui.Parent=playerGui
+local label=Instance.new("TextLabel")
+label.AnchorPoint=Vector2.new(0.5,0)
+label.Position=UDim2.new(0.5,0,0,8)
+label.Size=UDim2.new(0,420,0,48)
+label.BackgroundTransparency=1
+label.Font=Enum.Font.GothamBlack
+label.Text="melcenascriptz"
+label.TextSize=34
+label.TextColor3=Color3.fromRGB(255,255,255)
+label.TextTransparency=0.9
+label.TextStrokeTransparency=1
+label.ZIndex=0
+label.Active=false
+label.Parent=gui
+end)
+pcall(function()
+local Players=game:GetService("Players")
+local LocalPlayer=Players.LocalPlayer
+local original={}
+local invis
+local real
+local function apply(state)
+local char=LocalPlayer.Character
+if not char then return end
+for _,obj in ipairs(char:GetDescendants())do
+if obj:IsA("BasePart")then
+if state then
+if original[obj]==nil then original[obj]={T=obj.Transparency,L=obj.LocalTransparencyModifier,C=obj.CanCollide}end
+obj.Transparency=1
+obj.LocalTransparencyModifier=1
+obj.CanCollide=false
+elseif original[obj]then
+obj.Transparency=original[obj].T
+obj.LocalTransparencyModifier=original[obj].L
+obj.CanCollide=original[obj].C
+original[obj]=nil
+end
+elseif obj:IsA("Decal")or obj:IsA("Texture")then
+if state then
+if original[obj]==nil then original[obj]={T=obj.Transparency}end
+obj.Transparency=1
+elseif original[obj]then
+obj.Transparency=original[obj].T
+original[obj]=nil
+end
+elseif obj:IsA("BillboardGui")or obj:IsA("Highlight")then
+obj.Enabled=not state
+end
+end
+local hum=char:FindFirstChildOfClass("Humanoid")
+if hum then
+if state then
+hum.DisplayDistanceType=Enum.HumanoidDisplayDistanceType.None
+hum.HealthDisplayType=Enum.HumanoidHealthDisplayType.AlwaysOff
+else
+hum.DisplayDistanceType=Enum.HumanoidDisplayDistanceType.Viewer
+hum.HealthDisplayType=Enum.HumanoidHealthDisplayType.DisplayWhenDamaged
+end
+end
+end
+invis=ax.Categories.Render:CreateModule{Name='Invisible',Function=function(on)apply(on)end,Tooltip='Hides your character locally.'}
+real=invis:CreateToggle{Name='Real Invisible',Default=false,Tooltip='Also removes collisions, name and health display.'}
+K.Invisible=invis
+K.RealInvisible=real
 end)
 return ax end
