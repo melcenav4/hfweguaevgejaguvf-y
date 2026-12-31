@@ -15247,6 +15247,7 @@ K.FastBow=fastBow
 local voidPart
 local voidY
 local voidBypass
+local useAntiFall
 voidBypass=ax.Cat.Categories.Blatant:CreateModule{Name='Void Bypass',Function=function(on)
 if on then
 local char=LocalPlayer.Character
@@ -15254,14 +15255,23 @@ local root=char and char:FindFirstChild("HumanoidRootPart")
 if not voidPart then
 voidPart=Instance.new("Part")
 voidPart.Name="melcena_void_platform"
-voidPart.Size=Vector3.new(80,2,80)
+voidPart.Size=Vector3.new(10000,2,10000)
 voidPart.Transparency=1
 voidPart.Anchored=true
 voidPart.CanCollide=true
 voidPart.Parent=workspace
 end
-voidY=math.min((root and root.Position.Y or 10)-4,-2)
-voidPart.CFrame=CFrame.new(root and root.Position.X or 0,voidY,root and root.Position.Z or 0)
+voidY=nil
+if useAntiFall.Enabled then
+for _,obj in ipairs(workspace:GetDescendants())do
+if obj:IsA("BasePart")and obj~=voidPart and obj.Size.X>=5000 and obj.Size.Z>=5000 and obj.CanCollide then
+voidY=obj.Position.Y
+break
+end
+end
+end
+if not voidY then voidY=math.min((root and root.Position.Y or 10)-4,-2)end
+voidPart.CFrame=CFrame.new(0,voidY,0)
 voidPart.CanCollide=true
 if root then
 root.CanCollide=true
@@ -15271,18 +15281,15 @@ voidPart:Destroy()
 voidPart=nil
 voidY=nil
 end
-end,Tooltip='Creates a fixed invisible floor so you can stand in the void forever.'}
+end,Tooltip='Creates a fixed invisible floor at the AntiFall collision height so you can move in the void.'}
+useAntiFall=voidBypass:CreateToggle{Name='Use AntiFall Collide',Default=true,Tooltip='Matches the height of the green AntiFall collision plane.'}
 K.VoidBypass=voidBypass
 RunService.Heartbeat:Connect(function()
 if voidPart and voidBypass.Enabled then
 local char=LocalPlayer.Character
 local root=char and char:FindFirstChild("HumanoidRootPart")
 if root then
-if root.Position.Y>voidY+60 then
-voidY=root.Position.Y-4
-end
 root.CanCollide=true
-voidPart.CFrame=CFrame.new(root.Position.X,voidY or -2,root.Position.Z)
 if root.Position.Y<voidY+2 then
 root.CFrame=CFrame.new(root.Position.X,voidY+4,root.Position.Z)
 root.AssemblyLinearVelocity=Vector3.new(root.AssemblyLinearVelocity.X,0,root.AssemblyLinearVelocity.Z)
