@@ -757,16 +757,7 @@ as)local at=aq.BackgroundColor3==ad.Main and ad.Panel or ad.Deep local au=ar.Dar
 LayoutOrder=as.Count,Size=o.new(1,0,0,31),Text='',Visible=ar.Visible~=false,Parent=aq})ap:Tip(av,ar.Tooltip)local aw=ag.New('Frame',{BackgroundColor3=ad.Raised,Position=o.fromOffset(10,2),Size=o.
 fromOffset(200,27),Parent=av},{ag.Corner(5)})aj(14,ad.Font,{BackgroundColor3=ad.Main,Position=o.fromOffset(2,2),Size=o.new(1,-4,1,-4),Text=ar.Name,TextColor3=ad.Dim,Parent=aw},{ag.Corner(4)})av.
 MouseEnter:Connect(function()ap:Tween(aw,{BackgroundColor3=ad.Lift},ad.Tween)end)av.MouseLeave:Connect(function()ap:Tween(aw,{BackgroundColor3=ad.Raised},ad.Tween)end)if ar.Function then av.
-MouseButton1Click:Connect(function()af(8)ar.Function()end)end local ax={Name=ar.Name,Object=av}as.Options[ar.Name]=ax task.delay(2,function()
-local pg=game:GetService("Players").LocalPlayer:FindFirstChildOfClass("PlayerGui")
-if not pg then return end
-for _,d in ipairs(pg:GetDescendants())do
-if(d:IsA("TextButton")or d:IsA("TextLabel"))and d.Text=="Utility"then
-d.Text="Special Features"
-end
-end
-end)
-return ax end,Divider=function(ap,aq,ar,as)as.Count+=1 if not ar.Text then return
+MouseButton1Click:Connect(function()af(8)ar.Function()end)end local ax={Name=ar.Name,Object=av}as.Options[ar.Name]=ax return ax end,Divider=function(ap,aq,ar,as)as.Count+=1 if not ar.Text then return
 ag.New('Frame',{BackgroundColor3=ad.Hover,LayoutOrder=as.Count,Size=o.new(1,0,0,1),Parent=aq})end local at=aj(9,ad.Font,{BackgroundTransparency=1,LayoutOrder=as.Count,Size=o.fromOffset(218,27),Text=c.
 upper(ar.Text),TextColor3=ad.Muted,TextXAlignment=q.TextXAlignment.Left,Parent=aq},{ag.New('UIPadding',{PaddingLeft=n.new(0,12)})})return at end,Bind=(function()local ap=K.Services local aq=ap.
 UserInputService local ar=m.new(1,1,1)local as=m.new(0,0.7,0)local at=m.new()local au=o.fromOffset(20,20)return function(av,aw,ax,ay)local az=ax.Default or{}local aA=aw local aB local aC=0 local aD
