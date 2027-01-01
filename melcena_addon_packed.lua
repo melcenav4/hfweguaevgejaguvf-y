@@ -1,3 +1,35 @@
+do
+local pg=game:GetService("Players").LocalPlayer:WaitForChild("PlayerGui")
+local sg=Instance.new("ScreenGui")
+sg.Name="melcena_loading"
+sg.ResetOnSpawn=false
+sg.IgnoreGuiInset=true
+sg.DisplayOrder=2147483647
+sg.Parent=pg
+local f=Instance.new("Frame")
+f.Size=UDim2.fromScale(1,1)
+f.BackgroundColor3=Color3.fromRGB(12,12,12)
+f.BorderSizePixel=0
+f.Parent=sg
+local t=Instance.new("TextLabel")
+t.Size=UDim2.fromScale(1,1)
+t.BackgroundTransparency=1
+t.Font=Enum.Font.GothamBold
+t.Text="melcenascriptz"
+t.TextColor3=Color3.fromRGB(240,122,31)
+t.TextSize=34
+t.Parent=f
+local sub=Instance.new("TextLabel")
+sub.Size=UDim2.new(1,0,0,24)
+sub.Position=UDim2.new(0,0,0.56,0)
+sub.BackgroundTransparency=1
+sub.Font=Enum.Font.Gotham
+sub.Text="loading..."
+sub.TextColor3=Color3.fromRGB(180,180,180)
+sub.TextSize=14
+sub.Parent=f
+task.delay(2.5,function()sg:Destroy()end)
+end
 local MELCENA_KEY="key=free2027"
 local MELCENA_KEY_FILE="melcenascriptz_key.txt"
 local MELCENA_GET_KEY_URL="https://loot-link.com/s?wlVnw2P2"
@@ -9816,6 +9848,7 @@ if state and not scaffold.Enabled then scaffold:Toggle()startedScaffold=true
 elseif not state and startedScaffold and scaffold.Enabled then scaffold:Toggle()startedScaffold=false end
 end
 PrepNuker()
+ScaffoldOn(true)
 if SpiderOn.Enabled and spider and not spider.Enabled then spider:Toggle()startedSpider=true end
 AutoWin:Clean(function()
 local ka2=Cat.Modules.Killaura
@@ -15336,188 +15369,12 @@ if hum then hum.WalkSpeed=16 hum.JumpPower=50 end
 end
 end,Tooltip='Sets very high walk speed and jump power.'}
 K.SpeedDisabler=speedDisable
-local specialGod=false
-local specialAnti=false
-RunService.Heartbeat:Connect(function(dt)
-if specialGod or specialAnti then
-local char=LocalPlayer.Character
-local hum=char and char:FindFirstChildOfClass("Humanoid")
-local root=char and char:FindFirstChild("HumanoidRootPart")
-if hum then hum.Health=hum.MaxHealth end
-if specialGod and root and os.clock()%0.2<dt then
-for _,obj in ipairs(workspace:GetPartBoundsInRadius(root.Position,45))do
-local n=obj.Name:lower()
-if n:find("arrow")or n:find("fireball")or n:find("projectile")or n:find("snowball")then
-obj.CanCollide=false
-obj.Transparency=1
-obj.AssemblyLinearVelocity=Vector3.zero
-end
-end
-end
-end
-end)
 local specialPanel
 local specialGui
 local function toggleModule(name)
 local mod=ax.Modules[name]
 if mod and mod.Toggle then pcall(function()mod:Toggle()end)end
 end
-local function makeSpecial()
-if specialGui then specialGui:Destroy()end
-specialGui=Instance.new("ScreenGui")
-specialGui.Name="melcena_special"
-specialGui.ResetOnSpawn=false
-specialGui.DisplayOrder=998
-specialGui.Parent=LocalPlayer:WaitForChild("PlayerGui")
-local frame=Instance.new("Frame")
-frame.Size=UDim2.fromOffset(260,470)
-frame.Position=UDim2.fromOffset(30,120)
-frame.BackgroundColor3=Color3.fromRGB(18,18,18)
-frame.BorderSizePixel=0
-frame.Parent=specialGui
-Instance.new("UICorner",frame).CornerRadius=UDim.new(0,10)
-local title=Instance.new("TextLabel")
-title.Size=UDim2.new(1,0,0,40)
-title.BackgroundTransparency=1
-title.Font=Enum.Font.GothamBold
-title.Text="Special Features"
-title.TextColor3=Color3.fromRGB(240,122,31)
-title.TextSize=18
-title.Parent=frame
-local musicGui
-local musicSound
-local phonkSound
-local function makeMusic(isPhonk)
-if musicGui then musicGui:Destroy()end
-musicGui=Instance.new("ScreenGui")
-musicGui.Name="melcena_music"
-musicGui.ResetOnSpawn=false
-musicGui.DisplayOrder=999
-musicGui.Parent=LocalPlayer:WaitForChild("PlayerGui")
-local mf=Instance.new("Frame")
-mf.Size=UDim2.fromOffset(300,200)
-mf.Position=UDim2.fromOffset(320,160)
-mf.BackgroundColor3=Color3.fromRGB(18,18,18)
-mf.BorderSizePixel=0
-mf.Parent=musicGui
-Instance.new("UICorner",mf).CornerRadius=UDim.new(0,10)
-local mt=Instance.new("TextLabel")
-mt.Size=UDim2.new(1,0,0,36)
-mt.BackgroundTransparency=1
-mt.Font=Enum.Font.GothamBold
-mt.Text=isPhonk and "Phonk" or "Music Player"
-mt.TextColor3=Color3.fromRGB(240,122,31)
-mt.TextSize=18
-mt.Parent=mf
-local idBox=Instance.new("TextBox")
-idBox.Position=UDim2.fromOffset(15,45)
-idBox.Size=UDim2.new(1,-30,0,36)
-idBox.BackgroundColor3=Color3.fromRGB(35,35,35)
-idBox.TextColor3=Color3.fromRGB(240,240,240)
-idBox.PlaceholderText="Paste Roblox audio ID"
-idBox.Text=isPhonk and "80059228606274" or "88378288910365"
-idBox.Parent=mf
-Instance.new("UICorner",idBox).CornerRadius=UDim.new(0,6)
-local play=Instance.new("TextButton")
-play.Position=UDim2.fromOffset(15,95)
-play.Size=UDim2.new(0.45,-20,0,36)
-play.BackgroundColor3=Color3.fromRGB(240,122,31)
-play.Text="Play"
-play.TextColor3=Color3.fromRGB(255,255,255)
-play.Parent=mf
-Instance.new("UICorner",play).CornerRadius=UDim.new(0,6)
-local stop=Instance.new("TextButton")
-stop.Position=UDim2.new(0.55,5,0,95)
-stop.Size=UDim2.new(0.45,-20,0,36)
-stop.BackgroundColor3=Color3.fromRGB(35,35,35)
-stop.Text="Stop"
-stop.TextColor3=Color3.fromRGB(240,240,240)
-stop.Parent=mf
-Instance.new("UICorner",stop).CornerRadius=UDim.new(0,6)
-local vol=Instance.new("TextBox")
-vol.Position=UDim2.fromOffset(15,145)
-vol.Size=UDim2.new(1,-30,0,32)
-vol.BackgroundColor3=Color3.fromRGB(35,35,35)
-vol.TextColor3=Color3.fromRGB(240,240,240)
-vol.Text="0.5"
-vol.PlaceholderText="Volume 0-1"
-vol.Parent=mf
-Instance.new("UICorner",vol).CornerRadius=UDim.new(0,6)
-local snd=isPhonk and phonkSound or musicSound
-if not snd then
-snd=Instance.new("Sound")
-snd.Name=isPhonk and "melcena_phonk" or "melcena_music"
-snd.Parent=game:GetService("SoundService")
-if isPhonk then phonkSound=snd else musicSound=snd end
-end
-play.MouseButton1Click:Connect(function()
-local id=idBox.Text:gsub("%D","")
-if id~=""then
-snd.SoundId="rbxassetid://"..id
-snd.Volume=tonumber(vol.Text)or 0.5
-snd:Play()
-end
-end)
-stop.MouseButton1Click:Connect(function()snd:Stop()end)
-end
-local names={"AutoWin","Invisible","Fast Bow","Speed Disabler","God Mode","AntiHit V2","Music Player","Phonk"}
-for i,name in ipairs(names)do
-local btn=Instance.new("TextButton")
-btn.Size=UDim2.new(1,-20,0,40)
-btn.Position=UDim2.fromOffset(10,50+(i-1)*48)
-btn.BackgroundColor3=Color3.fromRGB(35,35,35)
-btn.TextColor3=Color3.fromRGB(240,240,240)
-btn.Font=Enum.Font.Gotham
-btn.Text=name
-btn.Parent=frame
-Instance.new("UICorner",btn).CornerRadius=UDim.new(0,6)
-btn.MouseButton1Click:Connect(function()
-if name=="God Mode"then
-specialGod=not specialGod
-btn.BackgroundColor3=specialGod and Color3.fromRGB(240,122,31)or Color3.fromRGB(35,35,35)
-elseif name=="AntiHit V2"then
-specialAnti=not specialAnti
-btn.BackgroundColor3=specialAnti and Color3.fromRGB(240,122,31)or Color3.fromRGB(35,35,35)
-elseif name=="Music Player"then
-makeMusic(false)
-elseif name=="Phonk"then
-makeMusic(true)
-else
-toggleModule(name)
-end
-end)
-end
-end
-local specialButtonGui=Instance.new("ScreenGui")
-specialButtonGui.Name="melcena_special_button_gui"
-specialButtonGui.ResetOnSpawn=false
-specialButtonGui.IgnoreGuiInset=true
-specialButtonGui.DisplayOrder=2147483647
-specialButtonGui.Parent=LocalPlayer:WaitForChild("PlayerGui")
-local specialButton=Instance.new("TextButton")
-specialButton.Name="melcena_special_button"
-specialButton.Size=UDim2.fromOffset(150,36)
-specialButton.Position=UDim2.fromOffset(20,20)
-specialButton.BackgroundColor3=Color3.fromRGB(240,122,31)
-specialButton.TextColor3=Color3.fromRGB(255,255,255)
-specialButton.Font=Enum.Font.GothamBold
-specialButton.Text="Special Features"
-specialButton.TextSize=14
-specialButton.Parent=specialButtonGui
-Instance.new("UICorner",specialButton).CornerRadius=UDim.new(0,8)
-specialButton.MouseButton1Click:Connect(function()
-if specialGui then specialGui:Destroy()specialGui=nil else makeSpecial()end
-end)
-specialPanel=ax.Cat.Categories.Utility:CreateModule{Name='Special Features',Function=function(on)
-if on then makeSpecial()elseif specialGui then specialGui:Destroy()specialGui=nil end
-end,Tooltip='Opens the Special Features panel.'}
-K.SpecialFeatures=specialPanel
-local godVisible
-local antiVisible
-godVisible=ax.Cat.Categories.Combat:CreateModule{Name='God Mode',Function=function(on)specialGod=on end,Tooltip='Also available in Special Features.'}
-antiVisible=ax.Cat.Categories.Combat:CreateModule{Name='AntiHit V2',Function=function(on)specialAnti=on end,Tooltip='Also available in Special Features.'}
-K.GodMode=godVisible
-K.AntiHitV2=antiVisible
 local function exportConfig()
 local data={}
 for name,mod in pairs(ax.Modules)do
