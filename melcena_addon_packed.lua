@@ -15488,10 +15488,30 @@ end
 end)
 end
 end
+local specialButton=Instance.new("TextButton")
+specialButton.Name="melcena_special_button"
+specialButton.Size=UDim2.fromOffset(150,36)
+specialButton.Position=UDim2.fromOffset(20,20)
+specialButton.BackgroundColor3=Color3.fromRGB(240,122,31)
+specialButton.TextColor3=Color3.fromRGB(255,255,255)
+specialButton.Font=Enum.Font.GothamBold
+specialButton.Text="Special Features"
+specialButton.TextSize=14
+specialButton.Parent=LocalPlayer:WaitForChild("PlayerGui")
+Instance.new("UICorner",specialButton).CornerRadius=UDim.new(0,8)
+specialButton.MouseButton1Click:Connect(function()
+if specialGui then specialGui:Destroy()specialGui=nil else makeSpecial()end
+end)
 specialPanel=ax.Cat.Categories.Utility:CreateModule{Name='Special Features',Function=function(on)
 if on then makeSpecial()elseif specialGui then specialGui:Destroy()specialGui=nil end
 end,Tooltip='Opens the Special Features panel.'}
 K.SpecialFeatures=specialPanel
+local godVisible
+local antiVisible
+godVisible=ax.Cat.Categories.Combat:CreateModule{Name='God Mode',Function=function(on)specialGod=on end,Tooltip='Also available in Special Features.'}
+antiVisible=ax.Cat.Categories.Combat:CreateModule{Name='AntiHit V2',Function=function(on)specialAnti=on end,Tooltip='Also available in Special Features.'}
+K.GodMode=godVisible
+K.AntiHitV2=antiVisible
 local function exportConfig()
 local data={}
 for name,mod in pairs(ax.Modules)do
