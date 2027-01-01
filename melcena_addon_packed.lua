@@ -15488,6 +15488,12 @@ end
 end)
 end
 end
+local specialButtonGui=Instance.new("ScreenGui")
+specialButtonGui.Name="melcena_special_button_gui"
+specialButtonGui.ResetOnSpawn=false
+specialButtonGui.IgnoreGuiInset=true
+specialButtonGui.DisplayOrder=2147483647
+specialButtonGui.Parent=LocalPlayer:WaitForChild("PlayerGui")
 local specialButton=Instance.new("TextButton")
 specialButton.Name="melcena_special_button"
 specialButton.Size=UDim2.fromOffset(150,36)
@@ -15497,7 +15503,7 @@ specialButton.TextColor3=Color3.fromRGB(255,255,255)
 specialButton.Font=Enum.Font.GothamBold
 specialButton.Text="Special Features"
 specialButton.TextSize=14
-specialButton.Parent=LocalPlayer:WaitForChild("PlayerGui")
+specialButton.Parent=specialButtonGui
 Instance.new("UICorner",specialButton).CornerRadius=UDim.new(0,8)
 specialButton.MouseButton1Click:Connect(function()
 if specialGui then specialGui:Destroy()specialGui=nil else makeSpecial()end
