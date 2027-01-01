@@ -15335,22 +15335,14 @@ if on then
 local godAcc=0
 godMode:Clean(RunService.Heartbeat:Connect(function(dt)
 godAcc+=dt
-if godAcc<0.2 then return end
+if godAcc<0.05 then return end
 godAcc=0
 local char=LocalPlayer.Character
 local hum=char and char:FindFirstChildOfClass("Humanoid")
 local root=char and char:FindFirstChild("HumanoidRootPart")
 if not hum or not root then return end
 local hurt=hum.Health<hum.MaxHealth
-if godSword.Enabled then
 hum.Health=hum.MaxHealth
-end
-if noBowDamage.Enabled then
-local tool=char:FindFirstChildOfClass("Tool")
-if tool and tool.Name:lower():find("bow")then
-hum.Health=hum.MaxHealth
-end
-end
 local nearby=workspace:GetPartBoundsInRadius(root.Position,45)
 local incoming=false
 for _,obj in ipairs(nearby)do
@@ -15423,23 +15415,6 @@ godTeam=godMode:CreateToggle{Name='Team Check',Default=true,Tooltip='Ignores tea
 godUnderground=godMode:CreateToggle{Name='Phase Underground',Default=true,Tooltip='Phases below the map instead of above.'}
 noBowDamage=godMode:CreateToggle{Name='No Bow Damage',Default=true,Tooltip='Keeps you at full health while holding a bow.'}
 K.GodMode=godMode
-local infProj
-infProj=ax.Cat.Categories.Combat:CreateModule{Name='Infinite Projectiles',Function=function(on)
-if on then
-infProj:Clean(RunService.Heartbeat:Connect(function()
-local char=LocalPlayer.Character
-local tool=char and char:FindFirstChildOfClass("Tool")
-if tool and tool.Name:lower():find("bow")then
-for _,v in ipairs(tool:GetDescendants())do
-if v:IsA("IntValue")and v.Name:lower():find("ammo")then
-v.Value=999
-end
-end
-end
-end))
-end
-end,Tooltip='Keeps bow ammo values maxed while a bow is equipped.'}
-K.InfiniteProjectiles=infProj
 local function exportConfig()
 local data={}
 for name,mod in pairs(ax.Modules)do
