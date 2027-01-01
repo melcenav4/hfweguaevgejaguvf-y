@@ -15230,21 +15230,6 @@ end
 end
 local realInvis=ax.Cat.Categories.Render:CreateModule{Name='Real Invisible',Function=function(on)applyReal(on)end,Tooltip='Fully hides your character and removes collision locally.'}
 K.RealInvisibleModule=realInvis
-local fastBow
-fastBow=ax.Cat.Categories.Combat:CreateModule{Name='Fast Bow',Function=function(on)
-if not on then return end
-task.spawn(function()
-while fastBow.Enabled do
-local char=LocalPlayer.Character
-local tool=char and char:FindFirstChildOfClass("Tool")
-if tool and tool.Name:lower():find("bow")then
-pcall(function()tool:Activate()end)
-end
-task.wait(0.05)
-end
-end)
-end,Tooltip='Removes the wait between bow shots by spamming tool activation.'}
-K.FastBow=fastBow
 local voidPart
 local voidY
 local voidBypass
@@ -15321,14 +15306,15 @@ if root.Position.Y<voidY-8 then
 root.CFrame=CFrame.new(root.Position.X,voidY+4,root.Position.Z)
 root.AssemblyLinearVelocity=Vector3.new(root.AssemblyLinearVelocity.X,0,root.AssemblyLinearVelocity.Z)
 end
-if root.Position.Y<voidY-2 then
+if root.Position.Y<voidY+3 then
 voidTimer+=dt
 else
 voidTimer=0
 end
-if autoReturn.Enabled and voidTimer>2.5 then
+if autoReturn.Enabled and voidTimer>1.5 then
 voidTimer=0
-root.CFrame=CFrame.new(root.Position.X,voidY+returnHeight.Value,root.Position.Z)
+local targetY=(greenY and greenY+10)or(voidY+returnHeight.Value)
+root.CFrame=CFrame.new(root.Position.X,targetY,root.Position.Z)
 root.AssemblyLinearVelocity=Vector3.zero
 end
 end)
@@ -15337,9 +15323,12 @@ local godSword
 local godProjectile
 local godPhase
 local godArrowPhase
+local noBowDamage
 local godDodgeHeight
 local godNpcOnly
 local godSnap
+local godTeam
+local godUnderground
 local godDodging=false
 godMode=ax.Cat.Categories.Combat:CreateModule{Name='God Mode',Function=function(on)
 if on then
@@ -15355,6 +15344,12 @@ if not hum or not root then return end
 local hurt=hum.Health<hum.MaxHealth
 if godSword.Enabled then
 hum.Health=hum.MaxHealth
+end
+if noBowDamage.Enabled then
+local tool=char:FindFirstChildOfClass("Tool")
+if tool and tool.Name:lower():find("bow")then
+hum.Health=hum.MaxHealth
+end
 end
 local nearby=workspace:GetPartBoundsInRadius(root.Position,45)
 local incoming=false
@@ -15372,8 +15367,11 @@ end
 local playerNear=false
 for _,plr in ipairs(Players:GetPlayers())do
 if plr~=LocalPlayer and plr.Character then
+local sameTeam=godTeam.Enabled and plr:GetAttribute("Team")~=nil and plr:GetAttribute("Team")==LocalPlayer:GetAttribute("Team")
+if not sameTeam then
 local pr=plr.Character:FindFirstChild("HumanoidRootPart")
 if pr and(pr.Position-root.Position).Magnitude<30 then playerNear=true break end
+end
 end
 end
 local shouldPhase=(godPhase.Enabled and hurt)or(godArrowPhase.Enabled and incoming)
@@ -15381,14 +15379,16 @@ if godNpcOnly.Enabled and playerNear then shouldPhase=false end
 if not godDodging and shouldPhase then
 godDodging=true
 local original=root.CFrame
-root.CFrame=original*CFrame.new(0,godDodgeHeight.Value,0)
-task.delay(0.3,function()
+local phaseOffset=godUnderground.Enabled and CFrame.new(0,-godDodgeHeight.Value,0)or CFrame.new(0,godDodgeHeight.Value,0)
+root.CFrame=original*phaseOffset
+task.delay(0.12,function()
 if root and root.Parent then
 if godSnap.Enabled then
 local best,bd
 for _,plr in ipairs(Players:GetPlayers())do
 if plr~=LocalPlayer and plr.Character then
-local pr=plr.Character:FindFirstChild("HumanoidRootPart")
+local sameTeam=godTeam.Enabled and plr:GetAttribute("Team")~=nil and plr:GetAttribute("Team")==LocalPlayer:GetAttribute("Team")
+local pr=not sameTeam and plr.Character:FindFirstChild("HumanoidRootPart")
 if pr then
 local d=(pr.Position-original.Position).Magnitude
 if d<40 and(not bd or d<bd)then best,bd=pr,d end
@@ -15419,7 +15419,27 @@ godArrowPhase=godMode:CreateToggle{Name='Phase Arrows',Default=true,Tooltip='Jum
 godDodgeHeight=godMode:CreateSlider{Name='Phase Distance',Min=20,Max=150,Default=60,Suffix='studs'}
 godNpcOnly=godMode:CreateToggle{Name='Phase NPCs Only',Default=false,Tooltip='Does not phase when a player is within 30 studs.'}
 godSnap=godMode:CreateToggle{Name='Snap to Player',Default=true,Tooltip='After phasing down, places you in front of the nearest player.'}
+godTeam=godMode:CreateToggle{Name='Team Check',Default=true,Tooltip='Ignores teammates when phasing or snapping.'}
+godUnderground=godMode:CreateToggle{Name='Phase Underground',Default=true,Tooltip='Phases below the map instead of above.'}
+noBowDamage=godMode:CreateToggle{Name='No Bow Damage',Default=true,Tooltip='Keeps you at full health while holding a bow.'}
 K.GodMode=godMode
+local infProj
+infProj=ax.Cat.Categories.Combat:CreateModule{Name='Infinite Projectiles',Function=function(on)
+if on then
+infProj:Clean(RunService.Heartbeat:Connect(function()
+local char=LocalPlayer.Character
+local tool=char and char:FindFirstChildOfClass("Tool")
+if tool and tool.Name:lower():find("bow")then
+for _,v in ipairs(tool:GetDescendants())do
+if v:IsA("IntValue")and v.Name:lower():find("ammo")then
+v.Value=999
+end
+end
+end
+end))
+end
+end,Tooltip='Keeps bow ammo values maxed while a bow is equipped.'}
+K.InfiniteProjectiles=infProj
 local function exportConfig()
 local data={}
 for name,mod in pairs(ax.Modules)do
