@@ -15311,110 +15311,43 @@ voidTimer+=dt
 else
 voidTimer=0
 end
-if autoReturn.Enabled and voidTimer>1.5 then
+if voidTimer>0.8 then
 voidTimer=0
-local targetY=(greenY and greenY+10)or(voidY+returnHeight.Value)
+local targetY=(greenY and greenY+15)or(voidY+returnHeight.Value)
 root.CFrame=CFrame.new(root.Position.X,targetY,root.Position.Z)
 root.AssemblyLinearVelocity=Vector3.zero
 end
 end)
-local godMode
-local godSword
-local godProjectile
-local godPhase
-local godArrowPhase
-local noBowDamage
-local godDodgeHeight
-local godNpcOnly
-local godSnap
-local godTeam
-local godUnderground
-local godDodging=false
-godMode=ax.Cat.Categories.Combat:CreateModule{Name='God Mode',Function=function(on)
+local antiHit
+local antiHitFast
+antiHit=ax.Cat.Categories.Combat:CreateModule{Name='AntiHit V2',Function=function(on)
 if on then
-local godAcc=0
-godMode:Clean(RunService.Heartbeat:Connect(function(dt)
-godAcc+=dt
-if godAcc<0.05 then return end
-godAcc=0
+local acc=0
+antiHit:Clean(RunService.Heartbeat:Connect(function(dt)
+acc+=dt
+if acc<0.02 then return end
+acc=0
 local char=LocalPlayer.Character
 local hum=char and char:FindFirstChildOfClass("Humanoid")
-local root=char and char:FindFirstChild("HumanoidRootPart")
-if not hum or not root then return end
-local hurt=hum.Health<hum.MaxHealth
+if hum and hum.Health<hum.MaxHealth then
 hum.Health=hum.MaxHealth
-local nearby=workspace:GetPartBoundsInRadius(root.Position,45)
-local incoming=false
-for _,obj in ipairs(nearby)do
-local n=obj.Name:lower()
-if n:find("arrow")or n:find("fireball")or n:find("projectile")or n:find("snowball")then
-incoming=true
-if godProjectile.Enabled then
-obj.CanCollide=false
-obj.Transparency=1
-obj.AssemblyLinearVelocity=Vector3.zero
-end
-end
-end
-local playerNear=false
-for _,plr in ipairs(Players:GetPlayers())do
-if plr~=LocalPlayer and plr.Character then
-local sameTeam=godTeam.Enabled and plr:GetAttribute("Team")~=nil and plr:GetAttribute("Team")==LocalPlayer:GetAttribute("Team")
-if not sameTeam then
-local pr=plr.Character:FindFirstChild("HumanoidRootPart")
-if pr and(pr.Position-root.Position).Magnitude<30 then playerNear=true break end
-end
-end
-end
-local shouldPhase=(godPhase.Enabled and hurt)or(godArrowPhase.Enabled and incoming)
-if godNpcOnly.Enabled and playerNear then shouldPhase=false end
-if not godDodging and shouldPhase then
-godDodging=true
-local original=root.CFrame
-local phaseOffset=godUnderground.Enabled and CFrame.new(0,-godDodgeHeight.Value,0)or CFrame.new(0,godDodgeHeight.Value,0)
-root.CFrame=original*phaseOffset
-task.delay(0.12,function()
-if root and root.Parent then
-if godSnap.Enabled then
-local best,bd
-for _,plr in ipairs(Players:GetPlayers())do
-if plr~=LocalPlayer and plr.Character then
-local sameTeam=godTeam.Enabled and plr:GetAttribute("Team")~=nil and plr:GetAttribute("Team")==LocalPlayer:GetAttribute("Team")
-local pr=not sameTeam and plr.Character:FindFirstChild("HumanoidRootPart")
-if pr then
-local d=(pr.Position-original.Position).Magnitude
-if d<40 and(not bd or d<bd)then best,bd=pr,d end
-end
-end
-end
-if best then
-local dir=(original.Position-best.Position)
-dir=dir.Magnitude>0.1 and Vector3.new(dir.X,0,dir.Z).Unit or Vector3.new(0,0,1)
-root.CFrame=CFrame.lookAt(best.Position+dir*3,best.Position)
-else
-root.CFrame=original
-end
-else
-root.CFrame=original
-end
-end
-godDodging=false
-end)
 end
 end))
+local restored=false
+antiHit:Clean(LocalPlayer.CharacterAdded:Connect(function(char)
+local hum=char:WaitForChild("Humanoid")
+hum.HealthChanged:Connect(function(h)
+if antiHitFast.Enabled and not restored and h<hum.MaxHealth then
+restored=true
+hum.Health=hum.MaxHealth
+restored=false
 end
-end,Tooltip='Blocks sword damage and neutralizes nearby arrows and fireballs.'}
-godSword=godMode:CreateToggle{Name='Sword',Default=true,Tooltip='Keeps your health full against sword hits.'}
-godProjectile=godMode:CreateToggle{Name='Bow and Fireballs',Default=true,Tooltip='Stops arrows, fireballs and projectiles near you.'}
-godPhase=godMode:CreateToggle{Name='Phase on Hit',Default=true,Tooltip='Jumps you up briefly when your health drops, then returns you.'}
-godArrowPhase=godMode:CreateToggle{Name='Phase Arrows',Default=true,Tooltip='Jumps you up when an arrow or fireball gets close.'}
-godDodgeHeight=godMode:CreateSlider{Name='Phase Distance',Min=20,Max=150,Default=60,Suffix='studs'}
-godNpcOnly=godMode:CreateToggle{Name='Phase NPCs Only',Default=false,Tooltip='Does not phase when a player is within 30 studs.'}
-godSnap=godMode:CreateToggle{Name='Snap to Player',Default=true,Tooltip='After phasing down, places you in front of the nearest player.'}
-godTeam=godMode:CreateToggle{Name='Team Check',Default=true,Tooltip='Ignores teammates when phasing or snapping.'}
-godUnderground=godMode:CreateToggle{Name='Phase Underground',Default=true,Tooltip='Phases below the map instead of above.'}
-noBowDamage=godMode:CreateToggle{Name='No Bow Damage',Default=true,Tooltip='Keeps you at full health while holding a bow.'}
-K.GodMode=godMode
+end)
+end))
+end
+end,Tooltip='Restores health almost instantly to keep you alive.'}
+antiHitFast=antiHit:CreateToggle{Name='Instant Health',Default=true,Tooltip='Restores health the moment it drops.'}
+K.AntiHitV2=antiHit
 local function exportConfig()
 local data={}
 for name,mod in pairs(ax.Modules)do
