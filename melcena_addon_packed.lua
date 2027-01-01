@@ -10106,16 +10106,16 @@ stuck=0
 end
 else
 local needBridge=NeedsBridge(root,direction)
-if needBridge and Count'block'<1 then
+if Count'block'<1 then
 ScaffoldOn(false)
 SpeedTPOn(false)
 RestoreBlock()
 Cat:CreateNotification('AutoWin','Out of blocks, stopping before the void',5,'warning')
 break
 end
-ScaffoldOn(needBridge)
-SpeedTPOn(not needBridge)
-if needBridge then EquipBlock() else RestoreBlock() end
+ScaffoldOn(true)
+SpeedTPOn(false)
+EquipBlock()
 local step=math.min(4,distance-1)
 local before=root.Position
 hum:MoveTo(Vector3.new(root.Position.X+direction.X*step,root.Position.Y,root.Position.Z+direction.Z*step))
@@ -15401,6 +15401,30 @@ pcall(function()setclipboard(exportConfig())end)
 task.defer(function()if share.Enabled then share:Toggle()end end)
 end
 end,Tooltip='Copies your enabled modules to the clipboard as JSON.'}
+local skyModule
+do
+local Lighting=game:GetService("Lighting")
+local old={}
+local faces={"SkyboxBk","SkyboxDn","SkyboxFt","SkyboxLf","SkyboxRt","SkyboxUp"}
+local function makeSky()
+local sky=Lighting:FindFirstChildOfClass("Sky")
+if not sky then sky=Instance.new("Sky")sky.Parent=Lighting end
+for _,f in ipairs(faces)do
+if old[f]==nil then old[f]=sky[f]end
+sky[f]="rbxassetid://12187365364"
+end
+sky.SkyboxBk="rbxassetid://12187365364"
+pcall(function()Lighting.SkyboxBk="rbxassetid://12187365364"end)
+end
+local function restoreSky()
+local sky=Lighting:FindFirstChildOfClass("Sky")
+if sky then for f,v in pairs(old)do if v~=nil then sky[f]=v end end end
+end
+skyModule=ax.Cat.Categories.Render:CreateModule{Name='Melcena Sky',Function=function(on)
+if on then makeSky()else restoreSky()end
+end,Tooltip='Changes the sky to the Melcena logo.'}
+K.MelcenaSky=skyModule
+end
 K.ShareConfigs=share
 K.ExportConfig=exportConfig
 K.ImportConfig=importConfig
