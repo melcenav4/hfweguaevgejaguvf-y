@@ -15073,7 +15073,7 @@ local hum=char and char:FindFirstChildOfClass('Humanoid')
 if not hum then return end
 if on then
 local anim=Instance.new('Animation')
-anim.AnimationId='rbxassetid://1824359982'
+anim.AnimationId='rbxassetid://5917570207'
 flossTrack=hum:LoadAnimation(anim)
 flossTrack.Looped=true
 flossTrack:Play()
@@ -15423,8 +15423,8 @@ gui.IgnoreGuiInset=true
 gui.DisplayOrder=-1
 gui.Parent=game:GetService("Players").LocalPlayer:WaitForChild("PlayerGui")
 local logo=Instance.new("TextLabel")
-logo.Size=UDim2.fromScale(1,0.35)
-logo.Position=UDim2.fromScale(0,0.28)
+logo.Size=UDim2.fromScale(0.42,0.12)
+logo.Position=UDim2.fromScale(0.29,0.16)
 logo.BackgroundTransparency=1
 logo.Font=Enum.Font.GothamBlack
 logo.Text="MELCENA"
@@ -15433,8 +15433,8 @@ logo.TextTransparency=0.25
 logo.TextScaled=true
 logo.Parent=gui
 local sub=Instance.new("TextLabel")
-sub.Size=UDim2.fromScale(1,0.06)
-sub.Position=UDim2.fromScale(0,0.60)
+sub.Size=UDim2.fromScale(0.24,0.035)
+sub.Position=UDim2.fromScale(0.38,0.29)
 sub.BackgroundTransparency=1
 sub.Font=Enum.Font.Gotham
 sub.Text="S C R I P T Z"
@@ -15446,7 +15446,7 @@ task.spawn(function()
 local t=0
 while gui and gui.Parent do
 t+=task.wait(0.03)
-logo.Position=UDim2.fromScale(0,0.28+math.sin(t*1.5)*0.015)
+logo.Position=UDim2.fromScale(0.29,0.16+math.sin(t*1.5)*0.012)
 logo.Rotation=math.sin(t*0.8)*1.5
 sub.TextTransparency=0.45+math.sin(t*2)*0.1
 end
