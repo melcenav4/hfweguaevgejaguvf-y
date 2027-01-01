@@ -130,6 +130,28 @@ getKey.Text="Copied: "..MELCENA_GET_KEY_URL
 end)
 
 end
+do
+local pg=game:GetService("Players").LocalPlayer:WaitForChild("PlayerGui")
+local sg=Instance.new("ScreenGui")
+sg.Name="melcena_top_special"
+sg.ResetOnSpawn=false
+sg.IgnoreGuiInset=true
+sg.DisplayOrder=2147483647
+sg.Parent=pg
+local b=Instance.new("TextButton")
+b.Size=UDim2.fromOffset(160,38)
+b.Position=UDim2.fromOffset(20,60)
+b.BackgroundColor3=Color3.fromRGB(240,122,31)
+b.TextColor3=Color3.fromRGB(255,255,255)
+b.Font=Enum.Font.GothamBold
+b.Text="Special Features"
+b.TextSize=14
+b.Parent=sg
+Instance.new("UICorner",b).CornerRadius=UDim.new(0,8)
+b.MouseButton1Click:Connect(function()
+if getgenv().MelcenaOpenSpecial then getgenv().MelcenaOpenSpecial()else print("[melcenascriptz] Special Features not loaded")end
+end)
+end
 print("[melcenascriptz] sub to melcenascriptz")
 local a,b,c,d,e,f,g,h,i,j,k,l,m,n,o,p,q,r,s,t,u,v,w,x,y,z,A,B,C,D,E,F,G,H,I,J=math,table,string,task,os,bit32,buffer,coroutine,debug,Vector2,Vector3,CFrame,Color3,UDim,UDim2,Instance,Enum,Ray,
 RaycastParams,TweenInfo,Random,game,workspace,typeof,type,tostring,tonumber,pcall,select,rawget,next,tick,warn,assert,shared,setmetatable I.CatModules=I.CatModules or{}I.CatSections=I.CatSections or{}
@@ -9816,6 +9838,7 @@ if state and not scaffold.Enabled then scaffold:Toggle()startedScaffold=true
 elseif not state and startedScaffold and scaffold.Enabled then scaffold:Toggle()startedScaffold=false end
 end
 PrepNuker()
+ScaffoldOn(true)
 if SpiderOn.Enabled and spider and not spider.Enabled then spider:Toggle()startedSpider=true end
 AutoWin:Clean(function()
 local ka2=Cat.Modules.Killaura
@@ -15336,26 +15359,6 @@ if hum then hum.WalkSpeed=16 hum.JumpPower=50 end
 end
 end,Tooltip='Sets very high walk speed and jump power.'}
 K.SpeedDisabler=speedDisable
-local specialGod=false
-local specialAnti=false
-RunService.Heartbeat:Connect(function(dt)
-if specialGod or specialAnti then
-local char=LocalPlayer.Character
-local hum=char and char:FindFirstChildOfClass("Humanoid")
-local root=char and char:FindFirstChild("HumanoidRootPart")
-if hum then hum.Health=hum.MaxHealth end
-if specialGod and root and os.clock()%0.2<dt then
-for _,obj in ipairs(workspace:GetPartBoundsInRadius(root.Position,45))do
-local n=obj.Name:lower()
-if n:find("arrow")or n:find("fireball")or n:find("projectile")or n:find("snowball")then
-obj.CanCollide=false
-obj.Transparency=1
-obj.AssemblyLinearVelocity=Vector3.zero
-end
-end
-end
-end
-end)
 local specialPanel
 local specialGui
 local function toggleModule(name)
@@ -15460,7 +15463,7 @@ end
 end)
 stop.MouseButton1Click:Connect(function()snd:Stop()end)
 end
-local names={"AutoWin","Invisible","Fast Bow","Speed Disabler","God Mode","AntiHit V2","Music Player","Phonk"}
+local names={"AutoWin","Invisible","Fast Bow","Speed Disabler","Music Player","Phonk"}
 for i,name in ipairs(names)do
 local btn=Instance.new("TextButton")
 btn.Size=UDim2.new(1,-20,0,40)
@@ -15472,12 +15475,6 @@ btn.Text=name
 btn.Parent=frame
 Instance.new("UICorner",btn).CornerRadius=UDim.new(0,6)
 btn.MouseButton1Click:Connect(function()
-if name=="God Mode"then
-specialGod=not specialGod
-btn.BackgroundColor3=specialGod and Color3.fromRGB(240,122,31)or Color3.fromRGB(35,35,35)
-elseif name=="AntiHit V2"then
-specialAnti=not specialAnti
-btn.BackgroundColor3=specialAnti and Color3.fromRGB(240,122,31)or Color3.fromRGB(35,35,35)
 elseif name=="Music Player"then
 makeMusic(false)
 elseif name=="Phonk"then
@@ -15508,16 +15505,11 @@ Instance.new("UICorner",specialButton).CornerRadius=UDim.new(0,8)
 specialButton.MouseButton1Click:Connect(function()
 if specialGui then specialGui:Destroy()specialGui=nil else makeSpecial()end
 end)
+getgenv().MelcenaOpenSpecial=makeSpecial
 specialPanel=ax.Cat.Categories.Utility:CreateModule{Name='Special Features',Function=function(on)
 if on then makeSpecial()elseif specialGui then specialGui:Destroy()specialGui=nil end
 end,Tooltip='Opens the Special Features panel.'}
 K.SpecialFeatures=specialPanel
-local godVisible
-local antiVisible
-godVisible=ax.Cat.Categories.Combat:CreateModule{Name='God Mode',Function=function(on)specialGod=on end,Tooltip='Also available in Special Features.'}
-antiVisible=ax.Cat.Categories.Combat:CreateModule{Name='AntiHit V2',Function=function(on)specialAnti=on end,Tooltip='Also available in Special Features.'}
-K.GodMode=godVisible
-K.AntiHitV2=antiVisible
 local function exportConfig()
 local data={}
 for name,mod in pairs(ax.Modules)do
