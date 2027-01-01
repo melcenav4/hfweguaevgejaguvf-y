@@ -1,4 +1,135 @@
-print("[melcenascriptz] keyless test build")
+local MELCENA_KEY="key=free2027"
+local MELCENA_KEY_FILE="melcenascriptz_key.txt"
+local MELCENA_GET_KEY_URL="https://loot-link.com/s?wlVnw2P2"
+local function melcena_normalize_key(value)
+if type(value)~="string"then return""end
+return (value:gsub("%s+",""))
+end
+local function melcena_key_valid(value)
+local key=melcena_normalize_key(value)
+return key==MELCENA_KEY or key=="free2027"
+end
+local function melcena_read_saved_key()
+local ok,data=pcall(function()return readfile(MELCENA_KEY_FILE)end)
+if ok and type(data)=="string"then return data end
+return nil
+end
+local function melcena_save_key(value)
+pcall(function()writefile(MELCENA_KEY_FILE,melcena_normalize_key(value))end)
+end
+local melcena_unlocked=false
+local savedKey=melcena_read_saved_key()
+if savedKey and melcena_key_valid(savedKey)then melcena_unlocked=true end
+if not melcena_unlocked then
+print("[melcenascriptz] key required - enter your key in the popup")
+local Players=game:GetService("Players")
+local LocalPlayer=Players.LocalPlayer
+local playerGui=LocalPlayer:WaitForChild("PlayerGui")
+local gui=Instance.new("ScreenGui")
+gui.Name="melcenascriptz_key"
+gui.ResetOnSpawn=false
+gui.IgnoreGuiInset=true
+gui.DisplayOrder=999
+gui.Parent=playerGui
+local bg=Instance.new("Frame")
+bg.Size=UDim2.fromScale(1,1)
+bg.BackgroundColor3=Color3.fromRGB(0,0,0)
+bg.BackgroundTransparency=0.35
+bg.BorderSizePixel=0
+bg.Parent=gui
+local card=Instance.new("Frame")
+card.AnchorPoint=Vector2.new(0.5,0.5)
+card.Position=UDim2.fromScale(0.5,0.5)
+card.Size=UDim2.fromOffset(440,290)
+card.BackgroundColor3=Color3.fromRGB(16,16,16)
+card.BorderSizePixel=0
+card.Parent=gui
+Instance.new("UICorner",card).CornerRadius=UDim.new(0,12)
+local stroke=Instance.new("UIStroke")
+stroke.Color=Color3.fromRGB(240,122,31)
+stroke.Thickness=1
+stroke.Transparency=0.35
+stroke.Parent=card
+local title=Instance.new("TextLabel")
+title.Position=UDim2.fromOffset(0,18)
+title.Size=UDim2.new(1,0,0,38)
+title.BackgroundTransparency=1
+title.Font=Enum.Font.GothamBlack
+title.Text="melcenav4"
+title.TextColor3=Color3.fromRGB(240,122,31)
+title.TextSize=30
+title.Parent=card
+local subtitle=Instance.new("TextLabel")
+subtitle.Position=UDim2.fromOffset(0,58)
+subtitle.Size=UDim2.new(1,0,0,24)
+subtitle.BackgroundTransparency=1
+subtitle.Font=Enum.Font.Gotham
+subtitle.Text="Paste your key"
+subtitle.TextColor3=Color3.fromRGB(220,220,220)
+subtitle.TextSize=16
+subtitle.Parent=card
+local box=Instance.new("TextBox")
+box.Position=UDim2.fromOffset(28,96)
+box.Size=UDim2.new(1,-56,0,44)
+box.BackgroundColor3=Color3.fromRGB(26,26,26)
+box.BorderSizePixel=0
+box.Font=Enum.Font.Gotham
+box.PlaceholderText="Paste your key"
+box.Text=""
+box.TextColor3=Color3.fromRGB(240,240,240)
+box.PlaceholderColor3=Color3.fromRGB(140,140,140)
+box.TextSize=16
+box.ClearTextOnFocus=false
+box.Parent=card
+Instance.new("UICorner",box).CornerRadius=UDim.new(0,8)
+local submit=Instance.new("TextButton")
+submit.Position=UDim2.fromOffset(28,156)
+submit.Size=UDim2.new(1,-56,0,44)
+submit.BackgroundColor3=Color3.fromRGB(240,122,31)
+submit.BorderSizePixel=0
+submit.Font=Enum.Font.GothamBold
+submit.Text="Continue"
+submit.TextColor3=Color3.fromRGB(255,255,255)
+submit.TextSize=16
+submit.Parent=card
+Instance.new("UICorner",submit).CornerRadius=UDim.new(0,8)
+local errorLabel=Instance.new("TextLabel")
+errorLabel.Position=UDim2.fromOffset(28,204)
+errorLabel.Size=UDim2.new(1,-56,0,22)
+errorLabel.BackgroundTransparency=1
+errorLabel.Font=Enum.Font.Gotham
+errorLabel.Text=""
+errorLabel.TextColor3=Color3.fromRGB(255,90,90)
+errorLabel.TextSize=13
+errorLabel.Parent=card
+local getKey=Instance.new("TextButton")
+getKey.AnchorPoint=Vector2.new(0.5,0)
+getKey.Position=UDim2.fromScale(0.5,0.80)
+getKey.Size=UDim2.fromOffset(260,32)
+getKey.BackgroundTransparency=1
+getKey.Font=Enum.Font.GothamMedium
+getKey.Text="Copy Key Link - Don't have a key? Get one"
+getKey.TextColor3=Color3.fromRGB(240,122,31)
+getKey.TextSize=14
+getKey.Parent=card
+local function tryUnlock()
+local value=box.Text
+if melcena_key_valid(value)then
+melcena_save_key(value)
+melcena_unlocked=true
+gui:Destroy()
+else
+errorLabel.Text="Invalid key"
+end
+end
+submit.MouseButton1Click:Connect(tryUnlock)
+box.FocusLost:Connect(function(enter)if enter then tryUnlock()end end)
+getKey.MouseButton1Click:Connect(function()
+pcall(function()setclipboard(MELCENA_GET_KEY_URL)end)
+getKey.Text="Copied: "..MELCENA_GET_KEY_URL
+end)
+
+end
 print("[melcenascriptz] sub to melcenascriptz")
 local a,b,c,d,e,f,g,h,i,j,k,l,m,n,o,p,q,r,s,t,u,v,w,x,y,z,A,B,C,D,E,F,G,H,I,J=math,table,string,task,os,bit32,buffer,coroutine,debug,Vector2,Vector3,CFrame,Color3,UDim,UDim2,Instance,Enum,Ray,
 RaycastParams,TweenInfo,Random,game,workspace,typeof,type,tostring,tonumber,pcall,select,rawget,next,tick,warn,assert,shared,setmetatable I.CatModules=I.CatModules or{}I.CatSections=I.CatSections or{}
@@ -15207,6 +15338,8 @@ local godProjectile
 local godPhase
 local godArrowPhase
 local godDodgeHeight
+local godNpcOnly
+local godSnap
 local godDodging=false
 godMode=ax.Cat.Categories.Combat:CreateModule{Name='God Mode',Function=function(on)
 if on then
@@ -15219,6 +15352,7 @@ local char=LocalPlayer.Character
 local hum=char and char:FindFirstChildOfClass("Humanoid")
 local root=char and char:FindFirstChild("HumanoidRootPart")
 if not hum or not root then return end
+local hurt=hum.Health<hum.MaxHealth
 if godSword.Enabled then
 hum.Health=hum.MaxHealth
 end
@@ -15235,13 +15369,42 @@ obj.AssemblyLinearVelocity=Vector3.zero
 end
 end
 end
-if not godDodging and((godPhase.Enabled and hum.Health<hum.MaxHealth)or(godArrowPhase.Enabled and incoming))then
+local playerNear=false
+for _,plr in ipairs(Players:GetPlayers())do
+if plr~=LocalPlayer and plr.Character then
+local pr=plr.Character:FindFirstChild("HumanoidRootPart")
+if pr and(pr.Position-root.Position).Magnitude<30 then playerNear=true break end
+end
+end
+local shouldPhase=(godPhase.Enabled and hurt)or(godArrowPhase.Enabled and incoming)
+if godNpcOnly.Enabled and playerNear then shouldPhase=false end
+if not godDodging and shouldPhase then
 godDodging=true
 local original=root.CFrame
 root.CFrame=original*CFrame.new(0,godDodgeHeight.Value,0)
 task.delay(0.3,function()
 if root and root.Parent then
+if godSnap.Enabled then
+local best,bd
+for _,plr in ipairs(Players:GetPlayers())do
+if plr~=LocalPlayer and plr.Character then
+local pr=plr.Character:FindFirstChild("HumanoidRootPart")
+if pr then
+local d=(pr.Position-original.Position).Magnitude
+if d<40 and(not bd or d<bd)then best,bd=pr,d end
+end
+end
+end
+if best then
+local dir=(original.Position-best.Position)
+dir=dir.Magnitude>0.1 and Vector3.new(dir.X,0,dir.Z).Unit or Vector3.new(0,0,1)
+root.CFrame=CFrame.lookAt(best.Position+dir*3,best.Position)
+else
 root.CFrame=original
+end
+else
+root.CFrame=original
+end
 end
 godDodging=false
 end)
@@ -15254,6 +15417,8 @@ godProjectile=godMode:CreateToggle{Name='Bow and Fireballs',Default=true,Tooltip
 godPhase=godMode:CreateToggle{Name='Phase on Hit',Default=true,Tooltip='Jumps you up briefly when your health drops, then returns you.'}
 godArrowPhase=godMode:CreateToggle{Name='Phase Arrows',Default=true,Tooltip='Jumps you up when an arrow or fireball gets close.'}
 godDodgeHeight=godMode:CreateSlider{Name='Phase Distance',Min=20,Max=150,Default=60,Suffix='studs'}
+godNpcOnly=godMode:CreateToggle{Name='Phase NPCs Only',Default=false,Tooltip='Does not phase when a player is within 30 studs.'}
+godSnap=godMode:CreateToggle{Name='Snap to Player',Default=true,Tooltip='After phasing down, places you in front of the nearest player.'}
 K.GodMode=godMode
 local function exportConfig()
 local data={}
