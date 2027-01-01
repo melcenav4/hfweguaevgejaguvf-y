@@ -1,4 +1,5 @@
 do
+if getgenv().MelcenaNoLoading then return end
 local pg=game:GetService("Players").LocalPlayer:WaitForChild("PlayerGui")
 local sg=Instance.new("ScreenGui")
 sg.Name="melcena_loading"
@@ -15335,6 +15336,14 @@ end
 greenY=greenCacheY
 end
 local triggerY=greenY and(greenY-1)or(-20)
+local floorY=greenY or voidY
+local vel=root.AssemblyLinearVelocity
+if floorY and root.Position.Y<floorY+1 and vel.Y<-60 then
+local targetY=floorY+10
+root.CFrame=CFrame.new(root.Position.X,targetY,root.Position.Z)
+root.AssemblyLinearVelocity=Vector3.new(0,0,0)
+return
+end
 if not voidPart then
 if root.Position.Y<triggerY then
 makeVoidFloor((greenY or root.Position.Y)-0.6)
@@ -15410,60 +15419,54 @@ pcall(function()setclipboard(exportConfig())end)
 task.defer(function()if share.Enabled then share:Toggle()end end)
 end
 end,Tooltip='Copies your enabled modules to the clipboard as JSON.'}
-local skyModule
-do
-local Lighting=game:GetService("Lighting")
-local gui
-local function makeSky()
-if gui then gui:Destroy()end
-gui=Instance.new("ScreenGui")
-gui.Name="melcena_sky_logo"
-gui.ResetOnSpawn=false
-gui.IgnoreGuiInset=true
-gui.DisplayOrder=-1
-gui.Parent=game:GetService("Players").LocalPlayer:WaitForChild("PlayerGui")
-local logo=Instance.new("TextLabel")
-logo.Size=UDim2.fromScale(0.42,0.12)
-logo.Position=UDim2.fromScale(0.29,0.16)
-logo.BackgroundTransparency=1
-logo.Font=Enum.Font.GothamBlack
-logo.Text="MELCENA"
-logo.TextColor3=Color3.fromRGB(240,122,31)
-logo.TextTransparency=0.25
-logo.TextScaled=true
-logo.Parent=gui
-local sub=Instance.new("TextLabel")
-sub.Size=UDim2.fromScale(0.24,0.035)
-sub.Position=UDim2.fromScale(0.38,0.29)
-sub.BackgroundTransparency=1
-sub.Font=Enum.Font.Gotham
-sub.Text="S C R I P T Z"
-sub.TextColor3=Color3.fromRGB(255,255,255)
-sub.TextTransparency=0.45
-sub.TextScaled=true
-sub.Parent=gui
-task.spawn(function()
-local t=0
-while gui and gui.Parent do
-t+=task.wait(0.03)
-logo.Position=UDim2.fromScale(0.29,0.16+math.sin(t*1.5)*0.012)
-logo.Rotation=math.sin(t*0.8)*1.5
-sub.TextTransparency=0.45+math.sin(t*2)*0.1
+local shopBypass
+local shopSaved={}
+shopBypass=ax.Cat.Categories.Utility:CreateModule{Name='ShopTierBypass',Function=function(on)
+if on then
+local items
+pcall(function()
+for _,obj in ipairs(getgc(true))do
+if type(obj)=="table"then
+local sh=obj.Shop
+if type(sh)=="table"and type(sh.ShopItems)=="table"then items=sh.ShopItems break end
+end
 end
 end)
-local sky=Lighting:FindFirstChildOfClass("Sky")
-if not sky then sky=Instance.new("Sky")sky.Parent=Lighting end
-for _,f in ipairs({"SkyboxBk","SkyboxDn","SkyboxFt","SkyboxLf","SkyboxRt","SkyboxUp"})do sky[f]="" end
-sky.StarCount=3000
+if items then
+for k,v in pairs(items)do
+if type(v)=="table"and(v.tiered~=nil or v.nextTier~=nil)then
+shopSaved[k]={tiered=v.tiered,nextTier=v.nextTier}
+v.tiered=nil
+v.nextTier=nil
 end
-local function restoreSky()
-if gui then gui:Destroy()gui=nil end
 end
-skyModule=ax.Cat.Categories.Render:CreateModule{Name='Melcena Sky',Function=function(on)
-if on then makeSky()else restoreSky()end
-end,Tooltip='Shows the animated Melcena sky logo.'}
-K.MelcenaSky=skyModule
 end
+else
+for k,v in pairs(shopSaved)do
+if type(v)=="table"then
+local saved=v
+for _,obj in ipairs(getgc(true))do
+if type(obj)=="table"and type(obj.Shop)=="table"and type(obj.Shop.ShopItems)=="table"then
+local it=obj.Shop.ShopItems[k]
+if type(it)=="table"then it.tiered=saved.tiered it.nextTier=saved.nextTier end
+end
+end
+end
+end
+table.clear(shopSaved)
+end
+end,Tooltip='Lets you buy tiered shop items early.'}
+K.ShopTierBypass=shopBypass
+local ccModule
+ccModule=ax.Cat.Categories.Utility:CreateModule{Name='CC',Function=function(on)
+if on then
+getgenv().MelcenaNoLoading=true
+for _,g in ipairs(game:GetService("Players").LocalPlayer:WaitForChild("PlayerGui"):GetChildren())do
+if g:IsA("ScreenGui")and(g.Name=="melcena_loading"or g.Name=="melcenascriptz")then g:Destroy()end
+end
+end
+end,Tooltip='Clears the loading screen and Melcena watermark.'}
+K.CC=ccModule
 K.ShareConfigs=share
 K.ExportConfig=exportConfig
 K.ImportConfig=importConfig
