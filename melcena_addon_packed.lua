@@ -28,7 +28,7 @@ sub.Text="loading..."
 sub.TextColor3=Color3.fromRGB(180,180,180)
 sub.TextSize=14
 sub.Parent=f
-task.delay(2.5,function()sg:Destroy()end)
+task.delay(4,function()sg:Destroy()end)
 end
 local MELCENA_KEY="key=free2027"
 local MELCENA_KEY_FILE="melcenascriptz_key.txt"
@@ -9844,6 +9844,15 @@ if crosshair and crosshair.Enabled then crosshair:Toggle(false)end
 end
 local function ScaffoldOn(state)
 if not scaffold then return end
+if state then
+local so=scaffold.Options
+if so then
+local rm=so['Require mouse down']
+if rm and rm.Enabled and rm.Toggle then rm:Toggle(false)end
+local lim=so['Limit to items']
+if lim and lim.Enabled and lim.Toggle then lim:Toggle(false)end
+end
+end
 if state and not scaffold.Enabled then scaffold:Toggle()startedScaffold=true
 elseif not state and startedScaffold and scaffold.Enabled then scaffold:Toggle()startedScaffold=false end
 end
@@ -10114,7 +10123,7 @@ Cat:CreateNotification('AutoWin','Out of blocks, stopping before the void',5,'wa
 break
 end
 ScaffoldOn(true)
-SpeedTPOn(false)
+SpeedTPOn(true)
 EquipBlock()
 local step=math.min(4,distance-1)
 local before=root.Position
@@ -15404,25 +15413,55 @@ end,Tooltip='Copies your enabled modules to the clipboard as JSON.'}
 local skyModule
 do
 local Lighting=game:GetService("Lighting")
-local old={}
-local faces={"SkyboxBk","SkyboxDn","SkyboxFt","SkyboxLf","SkyboxRt","SkyboxUp"}
+local gui
 local function makeSky()
+if gui then gui:Destroy()end
+gui=Instance.new("ScreenGui")
+gui.Name="melcena_sky_logo"
+gui.ResetOnSpawn=false
+gui.IgnoreGuiInset=true
+gui.DisplayOrder=-1
+gui.Parent=game:GetService("Players").LocalPlayer:WaitForChild("PlayerGui")
+local logo=Instance.new("TextLabel")
+logo.Size=UDim2.fromScale(1,0.35)
+logo.Position=UDim2.fromScale(0,0.28)
+logo.BackgroundTransparency=1
+logo.Font=Enum.Font.GothamBlack
+logo.Text="MELCENA"
+logo.TextColor3=Color3.fromRGB(240,122,31)
+logo.TextTransparency=0.25
+logo.TextScaled=true
+logo.Parent=gui
+local sub=Instance.new("TextLabel")
+sub.Size=UDim2.fromScale(1,0.06)
+sub.Position=UDim2.fromScale(0,0.60)
+sub.BackgroundTransparency=1
+sub.Font=Enum.Font.Gotham
+sub.Text="S C R I P T Z"
+sub.TextColor3=Color3.fromRGB(255,255,255)
+sub.TextTransparency=0.45
+sub.TextScaled=true
+sub.Parent=gui
+task.spawn(function()
+local t=0
+while gui and gui.Parent do
+t+=task.wait(0.03)
+logo.Position=UDim2.fromScale(0,0.28+math.sin(t*1.5)*0.015)
+logo.Rotation=math.sin(t*0.8)*1.5
+sub.TextTransparency=0.45+math.sin(t*2)*0.1
+end
+end)
 local sky=Lighting:FindFirstChildOfClass("Sky")
 if not sky then sky=Instance.new("Sky")sky.Parent=Lighting end
-for _,f in ipairs(faces)do
-if old[f]==nil then old[f]=sky[f]end
-sky[f]="rbxassetid://12187365364"
-end
-sky.SkyboxBk="rbxassetid://12187365364"
-pcall(function()Lighting.SkyboxBk="rbxassetid://12187365364"end)
+for _,f in ipairs({"SkyboxBk","SkyboxDn","SkyboxFt","SkyboxLf","SkyboxRt","SkyboxUp"})do sky[f]="" end
+sky.StarCount=3000
 end
 local function restoreSky()
-local sky=Lighting:FindFirstChildOfClass("Sky")
-if sky then for f,v in pairs(old)do if v~=nil then sky[f]=v end end end
+if gui then gui:Destroy()gui=nil end
 end
 skyModule=ax.Cat.Categories.Render:CreateModule{Name='Melcena Sky',Function=function(on)
 if on then makeSky()else restoreSky()end
-end,Tooltip='Changes the sky to the Melcena logo.'}
+end,Tooltip='Shows the animated Melcena sky logo.'}
 K.MelcenaSky=skyModule
 end
 K.ShareConfigs=share
