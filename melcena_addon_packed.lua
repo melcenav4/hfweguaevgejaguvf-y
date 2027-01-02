@@ -15419,6 +15419,30 @@ pcall(function()setclipboard(exportConfig())end)
 task.defer(function()if share.Enabled then share:Toggle()end end)
 end
 end,Tooltip='Copies your enabled modules to the clipboard as JSON.'}
+local instaKill
+instaKill=ax.Cat.Categories.Combat:CreateModule{Name='Insta Kill',Function=function(on)
+if on then
+instaKill:Clean(RunService.Heartbeat:Connect(function()
+local lp=game:GetService("Players").LocalPlayer
+local char=lp.Character
+local root=char and char:FindFirstChild("HumanoidRootPart")
+if not root then return end
+for _,plr in ipairs(game:GetService("Players"):GetPlayers())do
+if plr~=lp then
+local tchar=plr.Character
+local tr=tchar and tchar:FindFirstChild("HumanoidRootPart")
+local th=tchar and tchar:FindFirstChildOfClass("Humanoid")
+if tr and th and th.Health>0 then
+if(tr.Position-root.Position).Magnitude<=18 then
+th.Health=0
+end
+end
+end
+end
+end))
+end
+end,Tooltip='Drops nearby enemies to zero health.'}
+K.InstaKill=instaKill
 local shopBypass
 local shopSaved={}
 shopBypass=ax.Cat.Categories.Utility:CreateModule{Name='ShopTierBypass',Function=function(on)
